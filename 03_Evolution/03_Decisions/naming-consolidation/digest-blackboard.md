@@ -1,5 +1,7 @@
 # 命名黑板整合摘要（digest-blackboard）
 
+> Document Role: historical_generated_view | Current-State Authority: none | Superseded-By: `NAMING_STATUS.md` | Migration: mirrors_pointer；不再断言当下状态。
+
 > 整理对象：`naming-blackboard/`（独立 git 仓库，多 Agent 协作命名，09-15~16）
 > 整理性质：只读汇总，不修改任何原文件。找不到的标「缺口」，不编造。
 > 分层记忆：L0 当下状态 → L1 抽象概念与规则 → L2 源文件地图 → L3 可遗忘/归档。

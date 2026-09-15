@@ -1,5 +1,7 @@
 # Owner 命名审核标准 · 分层速查（digest-owner-standard）
 
+> Document Role: historical_generated_view | Current-State Authority: none | Superseded-By: `NAMING_STATUS.md` | Migration: mirrors_pointer；不再断言当下状态。
+
 > 用途：把 Owner（一风）在 #411 反复「翻车 / 推翻」过程中积累的命名审核意见，收敛为一份带优先级、可快速查阅的固定标准。
 > 汇总日期：2026-09-16 ｜ 执行：Agent（D3 · Owner 审核标准整理）｜ 性质：只读汇总，未生成名字、未替 Owner 发明任何偏好。
 > 唯一依据：`naming-blackboard/preference-baseline.md`（360 行半成品汇总，2026-09-15）+ `OP / RB1 / process-review / SY` + Logseq 四页（只读参考）。

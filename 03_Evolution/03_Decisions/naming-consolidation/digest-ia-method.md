@@ -1,5 +1,7 @@
 # IA 命名方法线 · 分层记忆摘要
 
+> Document Role: historical_generated_view | Current-State Authority: none | Superseded-By: `NAMING_STATUS.md` | Migration: mirrors_pointer；不再断言当下状态。
+
 > 作用：让新 Agent 快速定位 **Adaptive Naming Skill 及其全部记录**（#411 命名方法工作流，08-30~09-14 约 105 次命名提交）的当下状态、规则与可遗忘历史，不必逐个翻文件。
 > 层级：**L0 当下状态 → L1 抽象概念与规则（带优先级 + 来源）→ L2 源文件地图 → L3 可遗忘 / 归档**。
 > 生成方式：只读整理既有材料；未找到即标「缺口」，未编造。路径一律相对仓库根。
