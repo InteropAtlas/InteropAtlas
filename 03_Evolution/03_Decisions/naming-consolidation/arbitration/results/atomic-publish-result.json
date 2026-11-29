@@ -1,0 +1,76 @@
+{
+  "spec": "consolidated-v8 §2.2 (K3/T20, M13)",
+  "scenarios": {
+    "S1_normal_publish": {
+      "publish_outcome": "PUBLISHED",
+      "consistent": true,
+      "reader_active_epoch": "EPOCH-NEW",
+      "reader_sleep_epoch": "EPOCH-NEW",
+      "reader_ledger_hash": "a529f828f6ce680dafc6ee2054ea6426d325b3960bdc7aa2fbb423456264f6b6",
+      "assertions": {
+        "published": true,
+        "post_publish_consistent": true,
+        "active_switched_to_new": true,
+        "reader_sees_complete_epoch": true
+      }
+    },
+    "S2_stale_cas": {
+      "publish_outcome": "CAS_FAIL",
+      "active_epoch_unchanged": true,
+      "reader_active_epoch": "EPOCH-NEW",
+      "assertions": {
+        "cas_failed": true,
+        "old_epoch_preserved": true
+      }
+    },
+    "S3_fault_injection_M13": {
+      "crashed_after_ledger": true,
+      "fault_dir_published": false,
+      "fault_staging_partial": true,
+      "reader_active_epoch": "EPOCH-NEW",
+      "reader_status": "complete",
+      "assertions": {
+        "crash_simulated": true,
+        "no_mixed_epoch_observable": true,
+        "reader_sees_old_complete_epoch": true,
+        "fault_not_published": true,
+        "fault_staging_incomplete": true
+      }
+    },
+    "S4_detector_self_test": {
+      "detector_fired_on_mixed": true,
+      "assertions": {
+        "detector_meaningful": true
+      }
+    },
+    "S5_pointer_window_crash": {
+      "crashed_in_pointer_window": true,
+      "new_epoch_dir_on_disk": true,
+      "reader_active_epoch": "EPOCH-NEW",
+      "reader_status": "complete",
+      "assertions": {
+        "crash_simulated": true,
+        "old_epoch_preserved_no_loss": true,
+        "reader_sees_complete_epoch": true,
+        "new_dir_not_active": true
+      }
+    },
+    "S6_missing_file_detection": {
+      "publish_outcome": "PUBLISHED",
+      "verify_raised_incomplete": true,
+      "incomplete_message": "INCOMPLETE epoch EPOCH-MISSING: missing products ['views']",
+      "reader_refused_incomplete": true,
+      "assertions": {
+        "missing_file_reported_incomplete": true,
+        "detector_non_empty": true,
+        "reader_refuses_incomplete": true
+      }
+    }
+  },
+  "honesty": {
+    "atomic_rename_in_filesystem": "RUNNABLE",
+    "single_publish_commit": "NOT_RUNNABLE (§9.1 Owner/Governance 授权未决)",
+    "external_failure_domain_hash_hosting": "NOT_RUNNABLE (§9.1 授权未决)",
+    "scope": "protocol/single-filesystem demo; no production atomic publish claimed"
+  }
+}

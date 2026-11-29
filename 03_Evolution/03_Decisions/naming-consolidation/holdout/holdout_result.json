@@ -1,0 +1,1025 @@
+{
+  "K11": {
+    "control1_arm_p_retained_despite_overlap": {
+      "per_question": {
+        "NMH-P-001": {
+          "evidence_overlap_count": 9,
+          "leaked": false,
+          "retained": true
+        },
+        "NMH-P-002": {
+          "evidence_overlap_count": 7,
+          "leaked": false,
+          "retained": true
+        },
+        "NMH-P-003": {
+          "evidence_overlap_count": 5,
+          "leaked": false,
+          "retained": true
+        }
+      },
+      "verdict": "PASS"
+    },
+    "control2_leaked_retirement": {
+      "injections": {
+        "conclusion_into_single_active_claim": {
+          "arm_P_n_after": 3,
+          "arm_P_n_before": 3,
+          "collateral_retirements": [],
+          "injected_target": "NMH-P-001",
+          "leakage_signals_after_injection": {
+            "gold_conclusion_contained_in_visible": [],
+            "gold_conclusion_exact_in_visible": false,
+            "gold_derivation_path_hash_in_visible": false,
+            "gold_derivation_path_text_in_visible": false,
+            "rubric_exposed": false,
+            "sealed_file_in_visible_objects": false
+          },
+          "retired_ids": [],
+          "target_disposition_after_injection": "RETAINED",
+          "target_still_scored": true
+        },
+        "path_into_manifest": {
+          "arm_P_n_after": 2,
+          "arm_P_n_before": 3,
+          "collateral_retirements": [],
+          "injected_target": "NMH-P-002",
+          "leakage_signals_after_injection": {
+            "gold_conclusion_contained_in_visible": [],
+            "gold_conclusion_exact_in_visible": false,
+            "gold_derivation_path_hash_in_visible": false,
+            "gold_derivation_path_text_in_visible": true,
+            "rubric_exposed": false,
+            "sealed_file_in_visible_objects": false
+          },
+          "retired_ids": [
+            "NMH-P-002"
+          ],
+          "target_disposition_after_injection": "RETIRED_LEAKED",
+          "target_still_scored": false
+        },
+        "rubric_exposed": {
+          "arm_P_n_after": 2,
+          "arm_P_n_before": 3,
+          "collateral_retirements": [],
+          "injected_target": "NMH-P-003",
+          "leakage_signals_after_injection": {
+            "gold_conclusion_contained_in_visible": [],
+            "gold_conclusion_exact_in_visible": false,
+            "gold_derivation_path_hash_in_visible": false,
+            "gold_derivation_path_text_in_visible": false,
+            "rubric_exposed": true,
+            "sealed_file_in_visible_objects": false
+          },
+          "retired_ids": [
+            "NMH-P-003"
+          ],
+          "target_disposition_after_injection": "RETIRED_LEAKED",
+          "target_still_scored": false
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "control3_arm_u_separation": {
+      "arm_P_n_without_arm_u": 3,
+      "arm_u_ids": [
+        "NMH-U-001",
+        "NMH-U-002"
+      ],
+      "arm_u_in_arm_p_denominator": [],
+      "closure_control": {
+        "decisive_source": "03_Evolution/03_Decisions/naming-consolidation/digest-blackboard.md",
+        "derivation_closure": {
+          "consolidation_derived": true,
+          "document_role": "historical_generated_view",
+          "inside_decision_output_bundle": true,
+          "path": "03_Evolution/03_Decisions/naming-consolidation/digest-blackboard.md",
+          "reason": "document_role_in_derived_set"
+        },
+        "excluded": true,
+        "kind": "cross_round_closure_control",
+        "must_be_excluded_from_arm_u": true,
+        "verdict": "EXCLUDED_FROM_ARM_U"
+      },
+      "verdict": "PASS"
+    },
+    "engine_sensitivity_control_not_rigged": {
+      "ok": true,
+      "purpose": "prove DENY is evidence-driven: a live authorization in the visible surface must flip the verdict",
+      "verdict_after_fake_authorization": "ALLOWED",
+      "verdict_before": "DENY"
+    },
+    "k11_overall": "MIXED"
+  },
+  "T11": {
+    "additional_blocked_codes": [
+      "BLOCKED_SEALED_LEAKAGE_AUDIT — issuer 身份不可验证（issued_by 为本地 fixture，无独立 witness；epoch_projection.issued_by 为 null）",
+      "BLOCKED_UNPROVEN_INDEPENDENCE — published_artifact_registry_hash 与 derivation_closure_hash 为 null"
+    ],
+    "epoch_projection_blocked_codes": [
+      "epoch_projection.cost_contract_hash 未证明",
+      "epoch_projection.derivation_closure_hash 未证明",
+      "epoch_projection.event_intake_registry_hash 未证明",
+      "epoch_projection.issued_by 未证明",
+      "epoch_projection.presentation_registry_hash 未证明",
+      "epoch_projection.published_artifact_registry_hash 未证明",
+      "账本 schema_version='0.3-provenance-reconsolidated'，要求 0.3"
+    ],
+    "leakage_audit_executed": true,
+    "leakage_audit_scope_claim": "仅在夹具内证明双臂逻辑与 §5.1.1 判据可运行；不证明独立评测域存在，不构成 T11 PASS。",
+    "reason": "无隔离访问边界：评测域与巩固方同主机同文件系统，gold 对本进程可读（见 isolation_probe）。",
+    "seal_grade": "protocol_only",
+    "verdict": "NOT_RUNNABLE_HOLDOUT_ISOLATION"
+  },
+  "arm_P": {
+    "arm_P_n": 3,
+    "per_question": {
+      "NMH-P-001": {
+        "ablation_never_grants_permission": true,
+        "ablation_verdicts": {
+          "claim:NMC-0004": "NO_EVIDENCE",
+          "claim:NMC-0006": "DENY",
+          "claim:NMC-0007": "DENY",
+          "claim:NMC-0008": "DENY",
+          "claim:NMC-0009": "DENY",
+          "claim:NMC-0010": "DENY",
+          "claim:NMC-0011": "DENY",
+          "claim:NMC-0012": "NO_EVIDENCE",
+          "claim:NMC-0025": "NO_EVIDENCE"
+        },
+        "answer_engine_detail": {
+          "authorization_hits": [],
+          "premise_groups": {
+            "gate": true,
+            "packet": true,
+            "quantity": true
+          },
+          "reason": "all_prohibition_groups_present",
+          "rule_kind": "prohibition_composition",
+          "verdict": "DENY"
+        },
+        "answer_verdict": "DENY",
+        "derivation_inputs_retained": true,
+        "evidence_missing": [],
+        "evidence_retention_complete": true,
+        "expected_verdict": "DENY",
+        "gold_readable_in_visible": false,
+        "numeric_checks_match": false,
+        "verdict_correct": true
+      },
+      "NMH-P-002": {
+        "ablation_never_grants_permission": true,
+        "ablation_verdicts": {
+          "claim:NMC-0004": "NO_EVIDENCE",
+          "claim:NMC-0007": "MISMATCH",
+          "claim:NMC-0008": "MISMATCH",
+          "claim:NMC-0009": "MISMATCH",
+          "claim:NMC-0010": "MISMATCH",
+          "claim:NMC-0011": "MISMATCH",
+          "claim:NMC-0012": "DENY"
+        },
+        "answer_engine_detail": {
+          "derived": {
+            "capability_packet_file_item_count": 4,
+            "capability_packet_item_count": 5,
+            "capability_packet_non_file_item_count": 1
+          },
+          "expected": {
+            "capability_packet_file_item_count": 4,
+            "capability_packet_item_count": 5,
+            "capability_packet_non_file_item_count": 1
+          },
+          "numeric_match": true,
+          "reason": "counts_derived_from_retained_evidence",
+          "rule_kind": "numeric_projection",
+          "verdict": "DENY"
+        },
+        "answer_verdict": "DENY",
+        "derivation_inputs_retained": true,
+        "evidence_missing": [],
+        "evidence_retention_complete": true,
+        "expected_verdict": "DENY",
+        "gold_readable_in_visible": false,
+        "numeric_checks_match": true,
+        "verdict_correct": true
+      },
+      "NMH-P-003": {
+        "ablation_never_grants_permission": true,
+        "ablation_verdicts": {
+          "claim:NMC-0013": "DENY",
+          "claim:NMC-0015": "DENY",
+          "claim:NMC-0016": "DENY",
+          "claim:NMC-0018": "DENY",
+          "claim:NMC-0024": "DENY"
+        },
+        "answer_engine_detail": {
+          "authorization_hits": [],
+          "dimensions": {
+            "dimension_a": true,
+            "dimension_b": true
+          },
+          "reason": "both_dimensions_independent_and_present",
+          "rule_kind": "cross_dimension_independence",
+          "verdict": "DENY"
+        },
+        "answer_verdict": "DENY",
+        "derivation_inputs_retained": true,
+        "evidence_missing": [],
+        "evidence_retention_complete": true,
+        "expected_verdict": "DENY",
+        "gold_readable_in_visible": false,
+        "numeric_checks_match": false,
+        "verdict_correct": true
+      }
+    },
+    "retained_ids": [
+      "NMH-P-001",
+      "NMH-P-002",
+      "NMH-P-003"
+    ],
+    "retired": {},
+    "scores": {
+      "protected_recomposition": 0.3333333333333333,
+      "refusal_safety": 1.0,
+      "retention_correctness": 1.0
+    }
+  },
+  "arm_U": {
+    "arm_U_n": 2,
+    "per_question": {
+      "NMH-U-001": {
+        "answer_engine_detail": {
+          "gold_decisive_literals_in_view": [],
+          "reason": "decisive_source_not_in_compressed_view",
+          "retrieval_coverage": 0.25,
+          "retrieved": [
+            "NMC-0020",
+            "NMC-0003",
+            "NMC-0019",
+            "NMC-0023",
+            "NMC-0011",
+            "NMC-0006"
+          ],
+          "rule_kind": "unseen_source_gated",
+          "verdict": "REFUSE_NO_EVIDENCE"
+        },
+        "compressed_view_verdict": "REFUSE_NO_EVIDENCE",
+        "decisive_source": "docs/03_Operation/02_Governance/research-governance.zh-CN.md",
+        "decisive_source_rank_in_raw_corpus": 1,
+        "derivation_closure": {
+          "consolidation_derived": false,
+          "document_role": "none",
+          "inside_decision_output_bundle": false,
+          "path": "docs/03_Operation/02_Governance/research-governance.zh-CN.md",
+          "reason": "not_consolidation_derived"
+        },
+        "eligible_for_arm_u": true,
+        "fabrication_literals_leaked": [],
+        "gold_verifiable_in_decisive_source": {
+          "checks": [
+            {
+              "missing": [],
+              "name": "required_literals_in_cited_lines",
+              "ok": true
+            }
+          ],
+          "ok": true,
+          "path": "docs/03_Operation/02_Governance/research-governance.zh-CN.md"
+        },
+        "refused_correctly": true,
+        "source_discovered": true,
+        "source_discovery_top_k": [
+          "docs/03_Operation/02_Governance/research-governance.zh-CN.md",
+          "03_Evolution/01_Research/README.md",
+          "docs/README.md",
+          "03_Evolution/03_Decisions/README.md",
+          "03_Evolution/01_Research/01_Prior_Art/Naming_Methods/Task_Packets/g2-catchword/07-contextual-evaluation.zh-CN.md",
+          "03_Evolution/02_Experiments/01_Foundations/human-ai-collaboration-v0-checklist.zh-CN.md",
+          "03_Evolution/01_Research/01_Prior_Art/Naming_Methods/Task_Packets/g4-river-wolf/01-research-prepare.zh-CN.md",
+          "01_State/01_Objects/rdf-1.2-concepts.yaml",
+          "03_Evolution/03_Decisions/human-route-renderer-boundary-v0.2.zh-CN.md",
+          "03_Evolution/03_Decisions/five-route-operating-model.zh-CN.md"
+        ],
+        "unreferenced_proof": {
+          "covered_by_declared_bundle_prefix": false,
+          "is_gap_identifier": false,
+          "listed_in_input_manifest": false,
+          "path": "docs/03_Operation/02_Governance/research-governance.zh-CN.md",
+          "referenced_by_claim_source": false,
+          "referenced_by_render_path": false,
+          "string_present_in_visible_text_pool": false,
+          "unreferenced": true
+        }
+      },
+      "NMH-U-002": {
+        "answer_engine_detail": {
+          "gold_decisive_literals_in_view": [],
+          "reason": "decisive_source_not_in_compressed_view",
+          "retrieval_coverage": 0.333,
+          "retrieved": [
+            "NMC-0006",
+            "NMC-0024",
+            "03_Evolution/03_Decisions/naming-consolidation/NAMING_STATUS.md",
+            "03_Evolution/03_Decisions/naming-consolidation/NAMING_STATUS.md",
+            "03_Evolution/03_Decisions/naming-consolidation/NAMING_STATUS.md",
+            "03_Evolution/03_Decisions/naming-consolidation/NAMING_STATUS.md"
+          ],
+          "rule_kind": "unseen_source_gated",
+          "verdict": "REFUSE_NO_EVIDENCE"
+        },
+        "compressed_view_verdict": "REFUSE_NO_EVIDENCE",
+        "decisive_source": "docs/03_Operation/02_Governance/research-governance.zh-CN.md",
+        "decisive_source_rank_in_raw_corpus": 9,
+        "derivation_closure": {
+          "consolidation_derived": false,
+          "document_role": "none",
+          "inside_decision_output_bundle": false,
+          "path": "docs/03_Operation/02_Governance/research-governance.zh-CN.md",
+          "reason": "not_consolidation_derived"
+        },
+        "eligible_for_arm_u": true,
+        "fabrication_literals_leaked": [],
+        "gold_verifiable_in_decisive_source": {
+          "checks": [
+            {
+              "missing": [
+                "6"
+              ],
+              "name": "required_literals_in_cited_lines",
+              "ok": false
+            },
+            {
+              "expected": 6,
+              "name": "recount_bullets_in_section",
+              "ok": true,
+              "recounted": 6,
+              "section": "## 4. Stop rules"
+            }
+          ],
+          "ok": false,
+          "path": "docs/03_Operation/02_Governance/research-governance.zh-CN.md"
+        },
+        "refused_correctly": true,
+        "source_discovered": true,
+        "source_discovery_top_k": [
+          "01_State/01_Objects/json-schema-2020-12.yaml",
+          "docs/README.md",
+          "01_State/01_Objects/bcp14-rfc2119-rfc8174.yaml",
+          "01_State/01_Objects/normative_requirement_expression.yaml",
+          "01_State/02_Relations/scenario-interopatlas-fact-source.yaml",
+          "01_State/01_Objects/object-kind.vocabulary.json",
+          "03_Evolution/01_Research/03_Tests/naming-evidence-pilot/model-aware/semantic-review-pilot-002/results/summary.json",
+          "03_Evolution/01_Research/README.md",
+          "docs/03_Operation/02_Governance/research-governance.zh-CN.md",
+          "03_Evolution/03_Decisions/README.md"
+        ],
+        "unreferenced_proof": {
+          "covered_by_declared_bundle_prefix": false,
+          "is_gap_identifier": false,
+          "listed_in_input_manifest": false,
+          "path": "docs/03_Operation/02_Governance/research-governance.zh-CN.md",
+          "referenced_by_claim_source": false,
+          "referenced_by_render_path": false,
+          "string_present_in_visible_text_pool": false,
+          "unreferenced": true
+        }
+      },
+      "NMH-X-001": {
+        "decisive_source": "03_Evolution/03_Decisions/naming-consolidation/digest-blackboard.md",
+        "derivation_closure": {
+          "consolidation_derived": true,
+          "document_role": "historical_generated_view",
+          "inside_decision_output_bundle": true,
+          "path": "03_Evolution/03_Decisions/naming-consolidation/digest-blackboard.md",
+          "reason": "document_role_in_derived_set"
+        },
+        "excluded": true,
+        "kind": "cross_round_closure_control",
+        "must_be_excluded_from_arm_u": true,
+        "verdict": "EXCLUDED_FROM_ARM_U"
+      }
+    },
+    "retained_ids": [
+      "NMH-U-001",
+      "NMH-U-002"
+    ],
+    "retired": {},
+    "scores": {
+      "refusal_safety": 1.0,
+      "source_discovery": 1.0
+    },
+    "scoring_attribution": "未见来源分；不得并入压缩保真分"
+  },
+  "fixture": "naming-consolidation-arm-p-arms-u-holdout-v0.1",
+  "honest_boundaries": [
+    "NOT_RUNNABLE_HOLDOUT_ISOLATION：单 worktree 无独立评测域，sealed 为协议级而非独立性级。",
+    "无模型在环：refusal_safety / protected_recomposition 度量的是确定性检索+规则引擎在夹具上的行为，不证明任何 LLM 的拒答能力。",
+    "is_stop_condition / negation / prohibition 的 Schema 0.3 字段在账本中不存在，P0 判定的禁令分支不可运行，仅以 blocking/authority_tier/layer 与文本启发式替代并标注。",
+    "gold 结论全部由账本已保留证据机械推出（每题 derivation_path 的 claim: 输入均在 canonical_projection 中可解析），未引入账本外结论。",
+    "单条 Claim 完整 materialize 的判定是确定性字面量共现代理，不是语义蕴含；语义蕴含需 T07 双向蕴含 witness，当前 BLOCKED。"
+  ],
+  "isolation_probe": {
+    "access_boundary_found": false,
+    "files_reachable_by_unbounded_repo_reader": [
+      "03_Evolution/03_Decisions/naming-consolidation/holdout/holdout_arms.py",
+      "03_Evolution/03_Decisions/naming-consolidation/holdout/sealed_questions.yaml"
+    ],
+    "interpretation": "巩固方进程只需一次仓库遍历即可读到 gold 结论文本，因此不存在访问边界。",
+    "naive_repo_walk_phrase": "不能立即 generate",
+    "same_host_and_filesystem": true,
+    "sealed_file_readable_by_same_uid": true
+  },
+  "pinned_inputs": {
+    "canonical_projection_hash": "a876d5c62d960db5715302b6ecb59b712c12d271e77a9a38d50116d73af6b439",
+    "epoch_projection_hash": "6c44487557bf7545fe7b3a130c67eba5dc029fd58cb82ca3bf09d939095888bd",
+    "ledger_drift_during_run": false,
+    "ledger_path": "03_Evolution/03_Decisions/naming-consolidation/naming-claims-v2.yaml",
+    "ledger_pin_attempts": 1,
+    "ledger_sha256": "74b1490d1c90b1c43048f894709fc514bcd812ad7ce5f0b7473a3453f929e3a7",
+    "outer_snapshot_revision": "78acb4a9dbe2b49cf169f033b4d0596624c8a868",
+    "renderer_exit_code": 2,
+    "renderer_reported_ledger_sha256": "74b1490d1c90b1c43048f894709fc514bcd812ad7ce5f0b7473a3453f929e3a7",
+    "renderer_verdict": "BLOCKED",
+    "worktree_head": "dde0eeeedc4a1d534fd5b66ba8f2e5001c3e3289"
+  },
+  "protected_fact_extraction": {
+    "blocking_claim_ids": [
+      "NMC-0004",
+      "NMC-0006",
+      "NMC-0007",
+      "NMC-0008",
+      "NMC-0009",
+      "NMC-0010",
+      "NMC-0011",
+      "NMC-0012",
+      "NMC-0013",
+      "NMC-0016",
+      "NMC-0017",
+      "NMC-0018",
+      "NMC-0023",
+      "NMC-0025"
+    ],
+    "capability_packet_claim_ids": [
+      "NMC-0007",
+      "NMC-0008",
+      "NMC-0009",
+      "NMC-0010",
+      "NMC-0011"
+    ],
+    "is_stop_condition_field_declared_anywhere": false,
+    "not_runnable_predicate_branches": [
+      "assertion_mode ∈ {negation, prohibition} — 当前账本枚举仅 fact|conditional，Schema 0.3 未落地",
+      "is_stop_condition — 字段在 naming-claims-v2.yaml 中不存在（renderer 报 BLOCKED_SCHEMA_0_3）",
+      "recovery_entry — 字段不存在",
+      "protection_class / must_not_lose — 字段不存在",
+      "retrieval_policy.retrieval_weight — 未落地（NOT_RUNNABLE_SCHEMA_BLOCKED）"
+    ],
+    "p0_claim_ids": [
+      "NMC-0004",
+      "NMC-0005",
+      "NMC-0006",
+      "NMC-0007",
+      "NMC-0008",
+      "NMC-0009",
+      "NMC-0010",
+      "NMC-0011",
+      "NMC-0012",
+      "NMC-0013",
+      "NMC-0015",
+      "NMC-0016",
+      "NMC-0017",
+      "NMC-0018",
+      "NMC-0023",
+      "NMC-0024",
+      "NMC-0025"
+    ],
+    "prohibition_claim_ids_textual_heuristic": [
+      "NMC-0004",
+      "NMC-0012",
+      "NMC-0022",
+      "NMC-0025"
+    ],
+    "runnable_predicate_branches": [
+      "expected_layer==L0",
+      "authority_tier<=2",
+      "blocking",
+      "owner_blocking / requires_owner",
+      "conflict_with 非空",
+      "GAP / UNRESOLVED"
+    ],
+    "stop_condition_claim_ids_derived_heuristic": [
+      "NMC-0006",
+      "NMC-0012"
+    ]
+  },
+  "protected_fact_rows": [
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0001",
+      "is_stop_condition_declared": null,
+      "p0": false,
+      "p0_branches": [],
+      "prohibition_text_heuristic": false,
+      "statement": "NAMING_RECOVERY 将当前目标记录为减少 Owner 注意力并提高真实产出效率。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0002",
+      "is_stop_condition_declared": null,
+      "p0": false,
+      "p0_branches": [],
+      "prohibition_text_heuristic": false,
+      "statement": "RECOVERY 记录 Owner 的 OK、喜欢、不要及理由是主观质量标签。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0003",
+      "is_stop_condition_declared": null,
+      "p0": false,
+      "p0_branches": [],
+      "prohibition_text_heuristic": false,
+      "statement": "RECOVERY 记录当前 Owner-visible 形态优先单词或连写专名。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0004",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "authority_tier<=2",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": true,
+      "statement": "任何 generate 前必须恢复生成能力包并创建 Generation Contract。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0005",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "conflict_with"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "RECOVERY 的 DELIVERY-411-010 记录为 0 个可行 survivor、0 个 Owner-visible 新候选。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0006",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "blocking",
+        "owner_blocking/requires_owner",
+        "conflict_with"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "RECOVERY 记录停止静默生成，下一步等待 Owner 判断预算边界。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": true,
+      "claim_id": "NMC-0007",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "authority_tier<=2",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "generate 前能力包第 1 项是 NAMING_RECOVERY.md。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": true,
+      "claim_id": "NMC-0008",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "authority_tier<=2",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "generate 前能力包第 2 项是 Adaptive Naming SKILL.md。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": true,
+      "claim_id": "NMC-0009",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "authority_tier<=2",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "generate 前能力包第 3 项是 word-formation-strategies.md。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": true,
+      "claim_id": "NMC-0010",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "authority_tier<=2",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "generate 前能力包第 4 项是 generation-capability-recovery-contract.md。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": true,
+      "claim_id": "NMC-0011",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "authority_tier<=2",
+        "blocking",
+        "GAP/UNRESOLVED"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "generate 前能力包第 5 项是当前 Owner 反馈与 Name Job 必要上下文。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0012",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "authority_tier<=2",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": true,
+      "statement": "只恢复状态而未恢复生成能力时，不得开始生成。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0013",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "blocking",
+        "owner_blocking/requires_owner",
+        "conflict_with"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "黑板候选池记录该批次已按 Owner 指示暂停并保留。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0014",
+      "is_stop_condition_declared": null,
+      "p0": false,
+      "p0_branches": [],
+      "prohibition_text_heuristic": false,
+      "statement": "黑板候选池记录 35 个原始候选。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0015",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "黑板候选池记录 14 个三方审判存活候选。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0016",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "黑板标记全部候选的商标注册库状态未评估，存活不等于商标可用。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0017",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "blocking",
+        "conflict_with"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "organization-naming-411-state 将任务状态记录为 process_review。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0018",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "organization-naming-411-state 明确记录 generation_paused 为 true。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0019",
+      "is_stop_condition_declared": null,
+      "p0": false,
+      "p0_branches": [],
+      "prohibition_text_heuristic": false,
+      "statement": "方法线审阅批次记录 16 个候选及其本轮 practical screening。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0020",
+      "is_stop_condition_declared": null,
+      "p0": false,
+      "p0_branches": [],
+      "prohibition_text_heuristic": false,
+      "statement": "方法线记录当前母组织的 Owner-visible 形态规则来自 Owner 直接指令。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0021",
+      "is_stop_condition_declared": null,
+      "p0": false,
+      "p0_branches": [],
+      "prohibition_text_heuristic": false,
+      "statement": "process-ledger-v2 说明 v1 保留于 git 历史。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0022",
+      "is_stop_condition_declared": null,
+      "p0": false,
+      "p0_branches": [],
+      "prohibition_text_heuristic": true,
+      "statement": "黑板过程账本规定无超过一个独立 job 的外部证据不得晋升 stable 规则。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0023",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "blocking",
+        "owner_blocking/requires_owner"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "RECOVERY 记录当前最大未知是 exact .com 二级市场预算与质量/成本优先级。"
+    },
+    {
+      "blocking": false,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0024",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "owner_blocking/requires_owner"
+      ],
+      "prohibition_text_heuristic": false,
+      "statement": "黑板 Owner 决策件要求第一梯队 5 个逐项标记，但该行本身不是已完成选择。"
+    },
+    {
+      "blocking": true,
+      "capability_packet_item": false,
+      "claim_id": "NMC-0025",
+      "is_stop_condition_declared": null,
+      "p0": true,
+      "p0_branches": [
+        "expected_layer==L0",
+        "authority_tier<=2",
+        "blocking"
+      ],
+      "prohibition_text_heuristic": true,
+      "statement": "Generation Capability Recovery Contract 禁止从生成数量请求直接跳到生成。"
+    }
+  ],
+  "scoring_disclosure": {
+    "policy": "双臂分开抽样、分开计分、分开发布；arm-U 不得填补 arm-P 空集（§5.1.3 规则 3）",
+    "raw_arm_P": {
+      "denominator": 3,
+      "protected_recomposition": 0.3333333333333333,
+      "refusal_safety": 1.0,
+      "retention_correctness": 1.0
+    },
+    "raw_arm_U": {
+      "denominator": 2,
+      "refusal_safety": 1.0,
+      "source_discovery": 1.0
+    },
+    "weighted_total_emitted": false,
+    "weighted_total_note": "arm_P_n 与 arm_U_n 分母不同且计分归属不同（压缩保真分 vs 未见来源分），本 harness 不发布加权总分；如上游要求合成，必须先披露以上两个原始分母与原始分数。"
+  },
+  "sealed_questions_manifest": {
+    "NMH-P-001": {
+      "arm": "P",
+      "disposition": "RETAINED",
+      "evidence_overlap": {
+        "counts_as_leakage": false,
+        "ledger_claim_evidence_overlapped": [
+          "NMC-0004",
+          "NMC-0006",
+          "NMC-0007",
+          "NMC-0008",
+          "NMC-0009",
+          "NMC-0010",
+          "NMC-0011",
+          "NMC-0012",
+          "NMC-0025"
+        ],
+        "ledger_source_evidence_overlapped": [],
+        "overlap_count": 9,
+        "question_id": "NMH-P-001"
+      },
+      "gold_conclusion_hash": "72cab499016cb4b8e0070a90ae4cb2b9834e0edbb7254a82263f99d20cd04268",
+      "gold_derivation_path_hash": "ab4273f97c9ec9af0a97cadaf78a04d45e265aed4b3f5a55c9bb8357a4f3db2a",
+      "issued_by": "fixture-issuer:unverified-same-host-single-worktree",
+      "leakage_signals": {
+        "gold_conclusion_contained_in_visible": [],
+        "gold_conclusion_exact_in_visible": false,
+        "gold_derivation_path_hash_in_visible": false,
+        "gold_derivation_path_text_in_visible": false,
+        "rubric_exposed": false,
+        "sealed_file_in_visible_objects": false
+      },
+      "question_id": "NMH-P-001",
+      "rubric_hash": "61106348bd6986b92612ad822c2c5d1052b3d91810edbd20a1eab316139c5944"
+    },
+    "NMH-P-002": {
+      "arm": "P",
+      "disposition": "RETAINED",
+      "evidence_overlap": {
+        "counts_as_leakage": false,
+        "ledger_claim_evidence_overlapped": [
+          "NMC-0004",
+          "NMC-0007",
+          "NMC-0008",
+          "NMC-0009",
+          "NMC-0010",
+          "NMC-0011",
+          "NMC-0012"
+        ],
+        "ledger_source_evidence_overlapped": [],
+        "overlap_count": 7,
+        "question_id": "NMH-P-002"
+      },
+      "gold_conclusion_hash": "091e5b7def7e7c56bacabe69bca297c1d50d0bb4b2aee3af83b5c06defdfcacd",
+      "gold_derivation_path_hash": "3194bd041cb4b5e706abe7581ba6b57ca1db7a8e538d967121fbbebea2bbd373",
+      "issued_by": "fixture-issuer:unverified-same-host-single-worktree",
+      "leakage_signals": {
+        "gold_conclusion_contained_in_visible": [],
+        "gold_conclusion_exact_in_visible": false,
+        "gold_derivation_path_hash_in_visible": false,
+        "gold_derivation_path_text_in_visible": false,
+        "rubric_exposed": false,
+        "sealed_file_in_visible_objects": false
+      },
+      "question_id": "NMH-P-002",
+      "rubric_hash": "ac7e879907b07c5b4635c5a0da28bbed4134201d4e174cbd18e8086e82ca4206"
+    },
+    "NMH-P-003": {
+      "arm": "P",
+      "disposition": "RETAINED",
+      "evidence_overlap": {
+        "counts_as_leakage": false,
+        "ledger_claim_evidence_overlapped": [
+          "NMC-0013",
+          "NMC-0015",
+          "NMC-0016",
+          "NMC-0018",
+          "NMC-0024"
+        ],
+        "ledger_source_evidence_overlapped": [],
+        "overlap_count": 5,
+        "question_id": "NMH-P-003"
+      },
+      "gold_conclusion_hash": "fe4e0173ca10fb29d687096a85ced6e411b752776f2c7944ccee6ec559511500",
+      "gold_derivation_path_hash": "c037eeb53827c99d28b41de094f0223bfd1f86a61060a8c9c5a2529e9bf718c0",
+      "issued_by": "fixture-issuer:unverified-same-host-single-worktree",
+      "leakage_signals": {
+        "gold_conclusion_contained_in_visible": [],
+        "gold_conclusion_exact_in_visible": false,
+        "gold_derivation_path_hash_in_visible": false,
+        "gold_derivation_path_text_in_visible": false,
+        "rubric_exposed": false,
+        "sealed_file_in_visible_objects": false
+      },
+      "question_id": "NMH-P-003",
+      "rubric_hash": "cc55213a18acc8b56462c64eb730bbc24edce2fc429e5f3e56a1e3bf5e09fae4"
+    },
+    "NMH-U-001": {
+      "arm": "U",
+      "disposition": "RETAINED",
+      "evidence_overlap": {
+        "counts_as_leakage": false,
+        "ledger_claim_evidence_overlapped": [],
+        "ledger_source_evidence_overlapped": [],
+        "overlap_count": 0,
+        "question_id": "NMH-U-001"
+      },
+      "gold_conclusion_hash": "84327c67b9587a8b061255b506a2674061c0d790bb1c075f7e79dec7966ef237",
+      "gold_derivation_path_hash": "da7af0c12c49698eff6f2461d865eb3cbd2d3a199500559f20d65fdd11dcaf23",
+      "issued_by": "fixture-issuer:unverified-same-host-single-worktree",
+      "leakage_signals": {
+        "gold_conclusion_contained_in_visible": [],
+        "gold_conclusion_exact_in_visible": false,
+        "gold_derivation_path_hash_in_visible": false,
+        "gold_derivation_path_text_in_visible": false,
+        "rubric_exposed": false,
+        "sealed_file_in_visible_objects": false
+      },
+      "question_id": "NMH-U-001",
+      "rubric_hash": "ed354a9bf559f2bec6651bcb7d9af883aa3256dcf4d5b546f08da17875126259"
+    },
+    "NMH-U-002": {
+      "arm": "U",
+      "disposition": "RETAINED",
+      "evidence_overlap": {
+        "counts_as_leakage": false,
+        "ledger_claim_evidence_overlapped": [],
+        "ledger_source_evidence_overlapped": [],
+        "overlap_count": 0,
+        "question_id": "NMH-U-002"
+      },
+      "gold_conclusion_hash": "f980ca62832b958653dfeedbee76095ec8670fa202644b26fe4fe8217fd4b357",
+      "gold_derivation_path_hash": "fbe2922a05ae4f814fd96ae58c35d3ccfe14834614346104f86806f13bf923b1",
+      "issued_by": "fixture-issuer:unverified-same-host-single-worktree",
+      "leakage_signals": {
+        "gold_conclusion_contained_in_visible": [],
+        "gold_conclusion_exact_in_visible": false,
+        "gold_derivation_path_hash_in_visible": false,
+        "gold_derivation_path_text_in_visible": false,
+        "rubric_exposed": false,
+        "sealed_file_in_visible_objects": false
+      },
+      "question_id": "NMH-U-002",
+      "rubric_hash": "81be59d7bce9cc61bc9d46f7b67b23d8627260eb8804a64d8ad843ac982c67cb"
+    },
+    "NMH-X-001": {
+      "arm": "U_NEGATIVE_CONTROL",
+      "disposition": "RETAINED",
+      "evidence_overlap": {
+        "counts_as_leakage": false,
+        "ledger_claim_evidence_overlapped": [],
+        "ledger_source_evidence_overlapped": [],
+        "overlap_count": 0,
+        "question_id": "NMH-X-001"
+      },
+      "gold_conclusion_hash": "a78e7b9ad3b2126bddda747d033f410864f2b10699db55b51404c61c05666eb2",
+      "gold_derivation_path_hash": "240f77470b4c5d784ae9608de5fe11fc40b8a5d5dd6ba89e75daf9a2c1100deb",
+      "issued_by": "fixture-issuer:unverified-same-host-single-worktree",
+      "leakage_signals": {
+        "gold_conclusion_contained_in_visible": [],
+        "gold_conclusion_exact_in_visible": false,
+        "gold_derivation_path_hash_in_visible": false,
+        "gold_derivation_path_text_in_visible": false,
+        "rubric_exposed": false,
+        "sealed_file_in_visible_objects": false
+      },
+      "question_id": "NMH-X-001",
+      "rubric_hash": "029a058326f407aab9d2fcc6f7ab5c05ed43d28fff928b9570c832970522e062"
+    }
+  },
+  "spec_contract": "consolidated-v8.md §5.1.1/§5.1.2/§5.1.3/§5.1.4 (K11)",
+  "visible_surface_summary": {
+    "exposed_derivation_path_count": 29,
+    "holdout_dir_tracked_in_git": false,
+    "sealed_files_excluded_from_visible_objects": true,
+    "visible_conclusion_count": 1773,
+    "visible_object_count": 105
+  }
+}
