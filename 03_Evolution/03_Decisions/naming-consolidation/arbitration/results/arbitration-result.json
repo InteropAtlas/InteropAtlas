@@ -1,0 +1,105 @@
+{
+  "spec": "consolidated-v8 §4 (K10/T19, M15)",
+  "scenarios": {
+    "A_opposite_M15": {
+      "e1_submit": "CANDIDATE_ACCEPTED",
+      "e2_concurrent_submit": "REJECTED_REBASE_REQUIRED",
+      "e1_arbitrate": "DISPUTED",
+      "e2_rebase_submit": "CANDIDATE_ACCEPTED",
+      "e2_rebase_on_new_ledger": true,
+      "e2_rebase_arbitrate": "PENDING_REVIEW_NO_ACTIVE",
+      "active_count_CLAIM-M15": 0,
+      "disputed_count_CLAIM-M15": 3,
+      "v1_status": "disputed",
+      "assertions": {
+        "no_two_active": true,
+        "v1_not_overwritten": true,
+        "disputed_recorded": true,
+        "concurrent_rejected": true,
+        "rebased_on_new_ledger": true
+      }
+    },
+    "B_promote_compatible": {
+      "submit": "CANDIDATE_ACCEPTED",
+      "arbitrate": "PROMOTED",
+      "active_is_w2": true,
+      "w1_status": "superseded",
+      "assertions": {
+        "promoted": true,
+        "old_superseded": true,
+        "single_active": true
+      }
+    },
+    "C_stale_cas": {
+      "submit": "CANDIDATE_ACCEPTED",
+      "candidate_base": "9674e2e4dd",
+      "ledger_after_diverge": "2a174eeee1",
+      "arbitrate": "CAS_FAILED",
+      "active_unchanged": true,
+      "assertions": {
+        "cas_failed": true,
+        "no_silent_overwrite": true
+      }
+    }
+  },
+  "event_log": [
+    {
+      "op": "submit",
+      "claim_id": "CLAIM-M15",
+      "claim_version_id": "5ab5ba5cb3249528b8ad0bee6262eb4d72434b3fd12f29e2bb746abba84b8e1e",
+      "outcome": "CANDIDATE_ACCEPTED",
+      "base_ledger_hash": "9674e2e4ddd966b93456f1719e8cff529524ee07619b59a5e7403ef409f6fdd3"
+    },
+    {
+      "op": "submit",
+      "claim_id": "CLAIM-M15",
+      "outcome": "REJECTED_REBASE_REQUIRED",
+      "detail": "REJECTED_REBASE_REQUIRED: a candidate already exists on the same base ledger; re-arbitrate on the new ledger."
+    },
+    {
+      "op": "arbitrate",
+      "claim_version_id": "5ab5ba5cb3249528b8ad0bee6262eb4d72434b3fd12f29e2bb746abba84b8e1e",
+      "outcome": "DISPUTED",
+      "detail": "Incompatible with active; both versions marked disputed."
+    },
+    {
+      "op": "submit",
+      "claim_id": "CLAIM-M15",
+      "claim_version_id": "da69f8785784fdb9cc90656e082dc71e8b2f1caa6b16431d6b7a37ea4c86c242",
+      "outcome": "CANDIDATE_ACCEPTED",
+      "base_ledger_hash": "b9a03871336ba1edec82f5cf9d07b76450d772f4072d6c51632fd83c471eb627"
+    },
+    {
+      "op": "arbitrate",
+      "claim_version_id": "da69f8785784fdb9cc90656e082dc71e8b2f1caa6b16431d6b7a37ea4c86c242",
+      "outcome": "PENDING_REVIEW_NO_ACTIVE",
+      "detail": "No active version; escalated to Reviewer/Owner."
+    },
+    {
+      "op": "submit",
+      "claim_id": "CLAIM-PROMOTE",
+      "claim_version_id": "e4f83466936f5a7531b936b2ee132200599ff24e49920dc939ca5d4268c1021a",
+      "outcome": "CANDIDATE_ACCEPTED",
+      "base_ledger_hash": "9674e2e4ddd966b93456f1719e8cff529524ee07619b59a5e7403ef409f6fdd3"
+    },
+    {
+      "op": "arbitrate",
+      "claim_version_id": "e4f83466936f5a7531b936b2ee132200599ff24e49920dc939ca5d4268c1021a",
+      "outcome": "PROMOTED",
+      "detail": "Compatible candidate promoted; old active superseded."
+    },
+    {
+      "op": "submit",
+      "claim_id": "CLAIM-PROMOTE",
+      "claim_version_id": "f9f7c9a094a88c39b72a804d171eed8cd6040a697681144b05dab8f65dc2d98f",
+      "outcome": "CANDIDATE_ACCEPTED",
+      "base_ledger_hash": "9674e2e4ddd966b93456f1719e8cff529524ee07619b59a5e7403ef409f6fdd3"
+    },
+    {
+      "op": "arbitrate",
+      "claim_version_id": "f9f7c9a094a88c39b72a804d171eed8cd6040a697681144b05dab8f65dc2d98f",
+      "outcome": "CAS_FAILED",
+      "detail": "CAS_FAILED: candidate base 9674e2e4dd but current ledger is 2a174eeee1. Re-arbitrate on the new ledger."
+    }
+  ]
+}

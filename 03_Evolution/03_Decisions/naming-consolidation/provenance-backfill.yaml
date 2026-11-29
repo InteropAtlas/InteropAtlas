@@ -1,0 +1,1858 @@
+schema_version: provenance-backfill.v0.1
+document_status: evidence_sidecar_not_consumed_by_verify_gates
+generated_at: '2026-09-16'
+scope: naming-claims.yaml 25 claims at outer HEAD 9ff9c3d287ddf20327319a8eadf1a2132694ee2b and naming-blackboard revision
+  5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+summary:
+  claims_total: 25
+  git_source_introduction_events_proven: 25
+  unique_introduction_commits: 10
+  v8_observation_provenance_complete: 0
+  v8_elicitation_complete: 0
+  provenance_unknown: 25
+  conditional_facts_extracted: 10
+  conditional_facts_accepted: 0
+verification_after_backfill:
+  command: python3 03_Evolution/03_Decisions/naming-consolidation/verify_gates.py
+  exit_code: 2
+  verdict: BLOCKED
+  output_byte_identical_to_baseline: true
+  gates_changed: []
+  gates:
+    asymmetric_conflict: PASS
+    dangling_anchor: PASS
+    derived_closure: BLOCKED
+    display_evidence: BLOCKED
+    elicitation: BLOCKED
+    epoch_projection: BLOCKED
+    evidence_masquerade: PASS
+    hash_mismatch: PASS
+    orphan_file: BLOCKED
+    provenance: BLOCKED
+    renderer: BLOCKED
+    structure: BLOCKED
+    unclassified_domain: BLOCKED
+  blocking_reason: verify_gates.py reads naming-claims.yaml and tracked bundle members only; it has no consumer for either new sidecar.
+  unchanged_blocked_counts:
+    derived_closure: 25
+    display_evidence: 25
+    elicitation: 25
+    epoch_projection: 7
+    orphan_file: 152
+    provenance: 25
+    renderer: 10
+    structure: 25
+    unclassified_domain: 2
+method:
+- Resolve each exact anchor against its frozen Git blob.
+- Use git blame --line-porcelain and git log -L to identify the commit that introduced the current anchored line.
+- Record commit hash, author metadata, commit time, and message exactly as Git reports them.
+- Do not infer execution job, real-world/Owner event, PR, mirror identity, elicitation, or consolidation-derived closure from
+  path, time, author, revision, or prose.
+- For conditional claims, derive an IF_THEN proposition from the exact anchor plus the existing bounded scope; keep K17 reverse
+  scanning explicitly not runnable.
+claims:
+- claim_id: NMC-0001
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:7
+    declared_line_anchor: L7
+    anchor_occurrence: 1
+    span_sha256: 294331121d348fb977610c4c67228423b2cd241999de9697791fc1e8623c8012
+    canonical_payload: 第一目标：减少 Owner 总注意力。第二目标：提高真实命名产出效率，而不是靠大规模低质量生成 + 末端筛选补救。
+    fact_record_id: fact:0cdbf820d7090303f12ddb603b0ebed844f9749f9b34d2b75057dba3352da3b7
+  git_source_introduction:
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L7
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 7,7 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 7,7:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:0cdbf820d7090303f12ddb603b0ebed844f9749f9b34d2b75057dba3352da3b7
+        bounded_scope: 当前命名工作流
+        invalidation_condition: Owner 或治理来源改变目标
+      operator: IF_THEN
+      observed_scope:
+      - 当前命名工作流
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: bounded_scope_active
+          arguments:
+          - 当前命名工作流
+        conclusion:
+          operator: ASSERT_ALL
+          facts:
+          - predicate: priority_rank
+            subject: 当前命名工作流
+            object: 减少 Owner 总注意力
+            rank: 1
+          - predicate: priority_rank
+            subject: 当前命名工作流
+            object: 提高真实命名产出效率
+            rank: 2
+          - predicate: not_equivalent_to
+            subject: 提高真实命名产出效率
+            object: 大规模低质量生成 + 末端筛选补救
+      source_payload: 第一目标：减少 Owner 总注意力。第二目标：提高真实命名产出效率，而不是靠大规模低质量生成 + 末端筛选补救。
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: 781984e8b78060946d15036c4d61c13fc961ea699b841d4161be1cb3228b52ad
+  backfill_record_sha256: 3cceaa8fde4bf0241db383de9185a3362dd4754876ea99766bb3cd05bdff84a4
+- claim_id: NMC-0002
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:9
+    declared_line_anchor: L9
+    anchor_occurrence: 1
+    span_sha256: 0c98a447868e32a1bfcf8b7b0851fa3d40dd95091d5e94c5aea5bb24fce4ee8f
+    canonical_payload: 主观质量由 Owner 决定：`喜欢 / OK / 不要` 与自然语言理由就是训练标签，Controller 不另设“真正优秀”标准。
+    fact_record_id: fact:e51ac190a7dcb9fdce95b0528c0b8194e7f65c9af17a3fadeb6d76ca75084c04
+  git_source_introduction:
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L9
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 9,9 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 9,9:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:e51ac190a7dcb9fdce95b0528c0b8194e7f65c9af17a3fadeb6d76ca75084c04
+        bounded_scope: 当前母组织命名评价
+        invalidation_condition: Owner 改变评价协议
+      operator: IF_THEN
+      observed_scope:
+      - 当前母组织命名评价
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: bounded_scope_active
+          arguments:
+          - 当前母组织命名评价
+        conclusion:
+          operator: ASSERT_ALL
+          facts:
+          - predicate: quality_label_source
+            subject: 主观质量
+            object: Owner
+          - predicate: quality_labels
+            values:
+            - 喜欢
+            - OK
+            - 不要
+            - 自然语言理由
+          - predicate: must_not_define_parallel_standard
+            subject: Controller
+            object: 真正优秀标准
+      source_payload: 主观质量由 Owner 决定：`喜欢 / OK / 不要` 与自然语言理由就是训练标签，Controller 不另设“真正优秀”标准。
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: 790028a8bca7c5fde3d724919b1f546bbbb085fdec9cf294e4ef2bf3d704a423
+  backfill_record_sha256: 8780a885c1120b093d144c8750ab51461e5b79fcce90de657d9d005a86c042c2
+- claim_id: NMC-0003
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:11
+    declared_line_anchor: L11
+    anchor_occurrence: 1
+    span_sha256: cf1ec0309cc63b9061b39543e92841a578cafd1e7fdf62294a3893bdbce09bb1
+    canonical_payload: 当前母组织 Owner-visible 形态规则：优先单词 / 连写专名；多词短语和短句不进入当前审阅批次，除非 Owner 后续改变。
+    fact_record_id: fact:c311fa7f1fd28e541aa3665600094490df941297833bbff2d34a5e726e4190c2
+  git_source_introduction:
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L11
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 11,11 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 11,11:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:c311fa7f1fd28e541aa3665600094490df941297833bbff2d34a5e726e4190c2
+        bounded_scope: 当前母组织 Owner-visible 批次
+        invalidation_condition: Owner 改变形态要求
+      operator: IF_THEN
+      observed_scope:
+      - 当前母组织 Owner-visible 批次
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: owner_has_not_changed_requirement
+          arguments:
+          - 当前母组织 Owner-visible 形态要求
+        conclusion:
+          operator: ASSERT_ALL
+          facts:
+          - predicate: preferred_form
+            values:
+            - 单词
+            - 连写专名
+          - predicate: must_not_enter_current_review_batch
+            values:
+            - 多词短语
+            - 短句
+      source_payload: 当前母组织 Owner-visible 形态规则：优先单词 / 连写专名；多词短语和短句不进入当前审阅批次，除非 Owner 后续改变。
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: 9cabec4c2f404e9b3f6c84056a2466a7e8065fffe16f8d6e51a29c1c98355a17
+  backfill_record_sha256: 7d03235d9f1b5d2e69e8621b0778278de5c09c8f08080c7322566af267b481a3
+- claim_id: NMC-0004
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:38
+    declared_line_anchor: L38
+    anchor_occurrence: 1
+    span_sha256: 9447c1c86a934f17c2ca26f1e3328bc8155efbcca071378f5b3a3c488ed00377
+    canonical_payload: v0.4.1 新增 **Generation Capability Recovery Gate**：任何 `generate` 前必须先恢复生成能力包并创建 Generation Contract；缺少
+      workflow patterns 或 construction portfolio 时不得生成。
+    fact_record_id: fact:d1168dd795d1d7321aedcc42db87d461e11150f569a155a6efcbefcaffaefba4
+  git_source_introduction:
+    repository: outer
+    commit: fadd2c308e4ff34514a1c661c7fceb5205ff9541
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:21:11+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:21:11+08:00'
+    commit_subject: 'naming: checkpoint first transformation rescue yield'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:fadd2c308e4ff34514a1c661c7fceb5205ff9541:NAMING_RECOVERY.md:L38
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 38,38 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 38,38:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 989228c564e28f6e306744e3ba62280ea617b32af4ef8891cbb28dbf79832e9e
+- claim_id: NMC-0005
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:148
+    declared_line_anchor: L148
+    anchor_occurrence: 1
+    span_sha256: 09405a5ae9904dccaea3b867e448b44ef83e2088f04f14544d1f8c216190133d
+    canonical_payload: 结果：0个 realistically feasible survivor，0个 Owner-visible 新候选。既有 Recenvia 仍只作为 preliminary internal survivor，不因本轮失败自动升级。
+    fact_record_id: fact:6dfa65b04b4789b8b81657d4c365a9b7b91e3d333e3f7fb66e892452ec26acea
+  git_source_introduction:
+    repository: outer
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:51:33+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:51:33+08:00'
+    commit_subject: 'naming: record micro-probe 010 escalation boundary'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:e2869b5c9807fe7c044b2ef059321b2457b367e4:NAMING_RECOVERY.md:L148
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 148,148 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 148,148:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:6dfa65b04b4789b8b81657d4c365a9b7b91e3d333e3f7fb66e892452ec26acea
+        bounded_scope: DELIVERY-411-010 lineage
+        invalidation_condition: 记录新的 Owner-visible 候选
+      operator: IF_THEN
+      observed_scope:
+      - DELIVERY-411-010 lineage
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: record_scope_equals
+          arguments:
+          - DELIVERY-411-010 lineage
+        conclusion:
+          operator: ASSERT_ALL
+          facts:
+          - predicate: realistically_feasible_survivor_count
+            value: 0
+          - predicate: owner_visible_new_candidate_count
+            value: 0
+          - predicate: must_not_auto_promote
+            subject: Recenvia
+            reason: 本轮失败
+      source_payload: 结果：0个 realistically feasible survivor，0个 Owner-visible 新候选。既有 Recenvia 仍只作为 preliminary internal survivor，不因本轮失败自动升级。
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: 43dae698504f890ab119bc4fbb2a8ea6801363c39cacdfed7bb3945131240d04
+  backfill_record_sha256: ea998fe35448d4b5215e2b6f012dba3ce38e0d843fd58e8bbe031dd6ca362ac8
+- claim_id: NMC-0006
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:152
+    declared_line_anchor: L152
+    anchor_occurrence: 1
+    span_sha256: 40bec5e8b24e36ea1b8305b88f0fe63683991c36882aae45e07da290d1f10ba2
+    canonical_payload: 上一版预先承诺的停止条件已经触发。Controller 不继续生成、不恢复 G0–G8、不再用更严格筛选制造“进展”。
+    fact_record_id: fact:6a729ba7d026e6bb3d703fc8fe3705ac42077d6445b2ed3405e739f8d6aa010d
+  git_source_introduction:
+    repository: outer
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:51:33+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:51:33+08:00'
+    commit_subject: 'naming: record micro-probe 010 escalation boundary'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:e2869b5c9807fe7c044b2ef059321b2457b367e4:NAMING_RECOVERY.md:L152
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 152,152 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 152,152:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:6a729ba7d026e6bb3d703fc8fe3705ac42077d6445b2ed3405e739f8d6aa010d
+        bounded_scope: RECOVERY 当前 next_action
+        invalidation_condition: Owner 更新预算优先级或下一动作
+      operator: IF_THEN
+      observed_scope:
+      - RECOVERY 当前 next_action
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: previously_committed_stop_condition
+          value: triggered
+        conclusion:
+          operator: MUST_NOT
+          actions:
+          - 继续生成
+          - 恢复 G0–G8
+          - 用更严格筛选制造“进展”
+      source_payload: 上一版预先承诺的停止条件已经触发。Controller 不继续生成、不恢复 G0–G8、不再用更严格筛选制造“进展”。
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: 5412252c142a91b8904c2c884e111fabe5fe31f13d9ada82aa5a3449fbfb3077
+  backfill_record_sha256: 57eecfaebf6067e76e05da6b2cdbf9f46d09e05dff10d5e1a376f02572a169da
+- claim_id: NMC-0007
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:167
+    declared_line_anchor: L167
+    anchor_occurrence: 1
+    span_sha256: f72e1ac9c9d727697becfbe1252a4a95be86e4376de93ba60d61f45ef33ccfca
+    canonical_payload: 1. 本 `NAMING_RECOVERY.md`；
+    fact_record_id: fact:80b24bcb03c76f7d3121fd73cd71122f1813187f096c63273eedccb32b4684d4
+  git_source_introduction:
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L167
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 167,167 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 167,167:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 2d8235c4de6d73cc6058fff4461a406e936cfdeb191820f6ba7e4c63ee223edc
+- claim_id: NMC-0008
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:168
+    declared_line_anchor: L168
+    anchor_occurrence: 1
+    span_sha256: 0d67ac34f14d436daba441370f5a9d5998932dd84a927574f9361f13e60c4a07
+    canonical_payload: 2. `02_Runtime/02_Tools/adaptive_naming/SKILL.md`；
+    fact_record_id: fact:715735c980854ceb90a014df84b3c48c9eab6f2d71f08f7ffed9b139801f6bba
+  git_source_introduction:
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L168
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 168,168 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 168,168:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 083e8c9f72476a4e359e43a634f387026b868834dc52f846e39bc6bce0747a52
+- claim_id: NMC-0009
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:169
+    declared_line_anchor: L169
+    anchor_occurrence: 1
+    span_sha256: 55c57faea484f53ca0fa2a1596e7e73d87b166d741e87173ff928c037512d855
+    canonical_payload: 3. `references/word-formation-strategies.md`；
+    fact_record_id: fact:d89f35fd74231758bf41d5914aef438b260fc84e3f006246ada0f84714fc692f
+  git_source_introduction:
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L169
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 169,169 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 169,169:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 24cf89aec29fa18f9aeddca80b8d717ed034c395c8526f495c0fe0b034256cf9
+- claim_id: NMC-0010
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:170
+    declared_line_anchor: L170
+    anchor_occurrence: 1
+    span_sha256: 6b00cb5bcda27e3e3bae6f164eefb8798ac38a634f6d974e209d267d39b6681e
+    canonical_payload: 4. `references/generation-capability-recovery-contract.md`；
+    fact_record_id: fact:b714760f97d46f2165596af9626795cb7404cb187da728f7bd2942bc187f19a0
+  git_source_introduction:
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L170
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 170,170 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 170,170:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: cb6d3c843e0957dd7561e93f5e94870fd1f70a7e1b2da5c53169f3669f8f6466
+- claim_id: NMC-0011
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:171
+    declared_line_anchor: L171
+    anchor_occurrence: 1
+    span_sha256: bf5112f39168aa9ba45d36c027507e2efd43084a1943e82ec782feaf6f92acd1
+    canonical_payload: 5. 当前任务直接 Owner 反馈 / Name Job 必要上下文。
+    fact_record_id: fact:14ee81458ed59389bbf697f4740e31e0de734fc46bca579e5d2e40c5fd1c981f
+  git_source_introduction:
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L171
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 171,171 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 171,171:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 9deca7af393c3e0ba275d0bbfa3e223852954739147d19bd62b3a1f2863d902f
+- claim_id: NMC-0012
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:173
+    declared_line_anchor: L173
+    anchor_occurrence: 1
+    span_sha256: 72946769e1ec6d1d154f11784e38f6eccc45b97b3d14dd258cb754b38ac8b0fb
+    canonical_payload: 只恢复状态、不恢复生成能力，不得开始生成。
+    fact_record_id: fact:154de4adbb62cf1ea0229b290c4f4ff06bb0eb7b98baac302b691a1479e57124
+  git_source_introduction:
+    repository: outer
+    commit: 979528a5c68aaa831c52187446e702162d2e31b8
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:16:15+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:16:15+08:00'
+    commit_subject: 'naming: checkpoint v0.4.1 production restart'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:979528a5c68aaa831c52187446e702162d2e31b8:NAMING_RECOVERY.md:L173
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 173,173 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 173,173:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: b6db01c0af95556cd184321f16ab03cd3a25fee738518e06c3b7b41a514e3ce9
+- claim_id: NMC-0013
+  source:
+    source_repo: naming-blackboard
+    path: naming-blackboard/candidates.md
+    frozen_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    selector: line:3
+    declared_line_anchor: L3
+    anchor_occurrence: 1
+    span_sha256: c6f42146c66e8c94e3e09560dd59699ec5c754355a6cd5bf7f017b4dbfcac055
+    canonical_payload: '> 状态：**已暂停**。Owner 2026-09-16 指示：「这批还行，先存着作为候选，暂停」。'
+    fact_record_id: fact:c8dc3e10bbc5312cc2854703b445db2d76d426b11d2459c305a7b8f9539e7c0e
+  git_source_introduction:
+    repository: naming-blackboard
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:14:27+08:00'
+    committer_name: Yvan Lu
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-16T00:14:27+08:00'
+    commit_subject: 存候选池（candidates.md，14 存活）并暂停
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:naming-blackboard:17ce61a7d94a59ad590ad66c364661b85f51a58c:candidates.md:L3
+    evidence_commands:
+    - git -C naming-blackboard blame --line-porcelain 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4 -L 3,3 -- candidates.md
+    - git -C naming-blackboard log --format='%H%x09%an%x09%aI%x09%s' -L 3,3:candidates.md 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:c8dc3e10bbc5312cc2854703b445db2d76d426b11d2459c305a7b8f9539e7c0e
+        bounded_scope: blackboard_candidate_pool lineage
+        invalidation_condition: 黑板记录 Owner 再启动或替代决策
+      operator: IF_THEN
+      observed_scope:
+      - blackboard_candidate_pool lineage
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: record_scope_equals
+          arguments:
+          - blackboard_candidate_pool lineage
+        conclusion:
+          operator: ASSERT_ALL
+          facts:
+          - predicate: status
+            value: 已暂停
+          - predicate: owner_instruction
+            value: 这批还行，先存着作为候选，暂停
+      source_payload: '> 状态：**已暂停**。Owner 2026-09-16 指示：「这批还行，先存着作为候选，暂停」。'
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: 86005348a91468ed482b640694d9391123c74e9cdd0d0f15e283f6812e0b3051
+  backfill_record_sha256: 7dad3fa9a78b96630bd376c8ccfc893f914213106a9b778ce713cea397ee85d8
+- claim_id: NMC-0014
+  source:
+    source_repo: naming-blackboard
+    path: naming-blackboard/candidates.md
+    frozen_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    selector: line:6
+    declared_line_anchor: L6
+    anchor_occurrence: 1
+    span_sha256: dabfcb437dbc8043c00f79718d844b51f0d78f23b2ef20055f14bdf0069a939e
+    canonical_payload: '## 完整候选（35 个，原始产物）'
+    fact_record_id: fact:744f17ad0d43772dcd18f56b1403d315ed450422c04689514c2fac4ab014f010
+  git_source_introduction:
+    repository: naming-blackboard
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:14:27+08:00'
+    committer_name: Yvan Lu
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-16T00:14:27+08:00'
+    commit_subject: 存候选池（candidates.md，14 存活）并暂停
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:naming-blackboard:17ce61a7d94a59ad590ad66c364661b85f51a58c:candidates.md:L6
+    evidence_commands:
+    - git -C naming-blackboard blame --line-porcelain 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4 -L 6,6 -- candidates.md
+    - git -C naming-blackboard log --format='%H%x09%an%x09%aI%x09%s' -L 6,6:candidates.md 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 033e8b919ea42d67a871e44d0fe3d0ed9838ecd150a723dfb98915a067ed2061
+- claim_id: NMC-0015
+  source:
+    source_repo: naming-blackboard
+    path: naming-blackboard/candidates.md
+    frozen_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    selector: line:11
+    declared_line_anchor: L11
+    anchor_occurrence: 1
+    span_sha256: f056f916b008b7f7b89fe6b6e627095999bcc3efc2527d388aab06bd013c071a
+    canonical_payload: '## 经三方审判的存活候选（14 个，无一方判致命）'
+    fact_record_id: fact:edfd3a9714cd348b577437e8e7db5ea0ce4e0af4c3c900810d7144fff0f94b02
+  git_source_introduction:
+    repository: naming-blackboard
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:14:27+08:00'
+    committer_name: Yvan Lu
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-16T00:14:27+08:00'
+    commit_subject: 存候选池（candidates.md，14 存活）并暂停
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:naming-blackboard:17ce61a7d94a59ad590ad66c364661b85f51a58c:candidates.md:L11
+    evidence_commands:
+    - git -C naming-blackboard blame --line-porcelain 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4 -L 11,11 -- candidates.md
+    - git -C naming-blackboard log --format='%H%x09%an%x09%aI%x09%s' -L 11,11:candidates.md 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: d377402e6f47db06c5fc53dcb1377f4a94ec8acd1f6a51362e328bed6a461f0a
+- claim_id: NMC-0016
+  source:
+    source_repo: naming-blackboard
+    path: naming-blackboard/candidates.md
+    frozen_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    selector: line:39
+    declared_line_anchor: L39
+    anchor_occurrence: 1
+    span_sha256: b1c0e754c273b650f8a776c01417d610ffe87d1416e1a5cd2e88a50eec38bae2
+    canonical_payload: '- 商标注册库（HC-TM-REGISTRABILITY）对全部候选「未评估」→ **「存活」≠ 商标可用**。'
+    fact_record_id: fact:f66f72162283cc3170504e15490df9ea4e1c47a8421c51427bef6daaec139de4
+  git_source_introduction:
+    repository: naming-blackboard
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:14:27+08:00'
+    committer_name: Yvan Lu
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-16T00:14:27+08:00'
+    commit_subject: 存候选池（candidates.md，14 存活）并暂停
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:naming-blackboard:17ce61a7d94a59ad590ad66c364661b85f51a58c:candidates.md:L39
+    evidence_commands:
+    - git -C naming-blackboard blame --line-porcelain 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4 -L 39,39 -- candidates.md
+    - git -C naming-blackboard log --format='%H%x09%an%x09%aI%x09%s' -L 39,39:candidates.md 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: f111b44cbdfb952cf44234c50428d32237721e27d37c11e8dce7584f9f02c81f
+- claim_id: NMC-0017
+  source:
+    source_repo: outer
+    path: 03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+    frozen_revision: HEAD
+    selector: line:8
+    declared_line_anchor: L8
+    anchor_occurrence: 1
+    span_sha256: 63c032623aff7229023f308afd3bfbbeb1ee078ebc81a46e1b906711d4a0ef1d
+    canonical_payload: '  status: process_review'
+    fact_record_id: fact:3f5e88b13d716b471627727d120df3065e0acfadce2bb278449fa56630232619
+  git_source_introduction:
+    repository: outer
+    commit: 28a2883e385386075c8ed111c3e2436c92ee7c2f
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-11T22:16:08+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-11T22:16:08+08:00'
+    commit_subject: 'docs(naming): pause generation for #411 process review'
+    commit_signature_status: unsigned
+    git_message_references:
+    - '#411'
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:28a2883e385386075c8ed111c3e2436c92ee7c2f:03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml:L8
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 8,8 -- 03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 8,8:03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+      HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:3f5e88b13d716b471627727d120df3065e0acfadce2bb278449fa56630232619
+        bounded_scope: organization-naming-411-state snapshot 99
+        invalidation_condition: 状态快照更新
+      operator: IF_THEN
+      observed_scope:
+      - organization-naming-411-state snapshot 99
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: record_scope_equals
+          arguments:
+          - organization-naming-411-state snapshot 99
+        conclusion:
+          operator: ASSERT_FIELD
+          field: status
+          value: process_review
+      source_payload: '  status: process_review'
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: e611129e3b030fa5e1e507ef0e6a2812eeded6ff98dc2b32482c11e251b7bbf7
+  backfill_record_sha256: 8a5604054c0bd05f3ab5604bbdc19517f39992d12dcdff80135f8c93f5eaa352
+- claim_id: NMC-0018
+  source:
+    source_repo: outer
+    path: 03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+    frozen_revision: HEAD
+    selector: line:60
+    declared_line_anchor: L60
+    anchor_occurrence: 1
+    span_sha256: d311fccd62c0bbb15c05ef42357ee0caa7e44122169634ec41978de6840bdf51
+    canonical_payload: '  generation_paused: true'
+    fact_record_id: fact:eeee35180088d2cd2de21c86174aa4cba7ab73e493b755396c077da7da6559d9
+  git_source_introduction:
+    repository: outer
+    commit: 28a2883e385386075c8ed111c3e2436c92ee7c2f
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-11T22:16:08+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-11T22:16:08+08:00'
+    commit_subject: 'docs(naming): pause generation for #411 process review'
+    commit_signature_status: unsigned
+    git_message_references:
+    - '#411'
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:28a2883e385386075c8ed111c3e2436c92ee7c2f:03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml:L60
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 60,60 -- 03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 60,60:03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+      HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 6c29d3add793ae1510f10f64a29f7e2801e23aa39a1b44e10c22c418f84a2f73
+- claim_id: NMC-0019
+  source:
+    source_repo: outer
+    path: 03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+    frozen_revision: HEAD
+    selector: line:5
+    declared_line_anchor: L5
+    anchor_occurrence: 1
+    span_sha256: 4cb350c13050d243ab0e8017f025fccda673eb9904f676e4c656b5f1f4f65222
+    canonical_payload: 当前保留的16个名称均已完成本轮授权的 practical screening：名称本体/组织尺度、明显读写问题、exact/material identity、exact `.com`、轻量公共商标风险及批次去重。其
+      exact `.com` 在本轮集中展示前均已观察为可直接注册（未购买）。轻量商标筛查不是律师 clearance，也不保证注册成功；Owner 标记 OK/喜欢后才对高价值候选做更深辖区核查。
+    fact_record_id: fact:db0c2872b57a0a3e87a6b23862abc8627431cb1d64ac3dbb741d969b7c2af685
+  git_source_introduction:
+    repository: outer
+    commit: 157d302c7e07a36f586b8183330c521da92555f6
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T00:33:07+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T00:33:07+08:00'
+    commit_subject: 'direction(#411): remove all phrase-form names from Owner review batch'
+    commit_signature_status: unsigned
+    git_message_references:
+    - '#411'
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:157d302c7e07a36f586b8183330c521da92555f6:03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md:L5
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 5,5 -- 03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 5,5:03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+      HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 1a9b4745f30688654612d946625d5a7d5bc0038604d34487a0266da565385a90
+- claim_id: NMC-0020
+  source:
+    source_repo: outer
+    path: 03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+    frozen_revision: HEAD
+    selector: line:34
+    declared_line_anchor: L34
+    anchor_occurrence: 1
+    span_sha256: 34165d5c3a94535ea508378d9ea5fef624619b9121e35fced126f0c5c56769cd
+    canonical_payload: 这次反馈同时作为方法数据记录：**在当前母组织命名任务中，Owner-visible 候选优先采用单词/连写专名形态；短语/短句不进入当前审阅批次。** 这条规则来自 Owner 直接指令，优先于先前为了形态多样性而主动加入短语路线的
+      Controller 决策。
+    fact_record_id: fact:87423f521c81b211ba69c221fbad47493369843a87b91b4eab10c25a606602a3
+  git_source_introduction:
+    repository: outer
+    commit: 157d302c7e07a36f586b8183330c521da92555f6
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T00:33:07+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T00:33:07+08:00'
+    commit_subject: 'direction(#411): remove all phrase-form names from Owner review batch'
+    commit_signature_status: unsigned
+    git_message_references:
+    - '#411'
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:157d302c7e07a36f586b8183330c521da92555f6:03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md:L34
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 34,34 -- 03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 34,34:03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+      HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:87423f521c81b211ba69c221fbad47493369843a87b91b4eab10c25a606602a3
+        bounded_scope: 当前母组织审阅批次
+        invalidation_condition: Owner 改变形态要求
+      operator: IF_THEN
+      observed_scope:
+      - 当前母组织审阅批次
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: bounded_scope_active
+          arguments:
+          - 当前母组织审阅批次
+        conclusion:
+          operator: ASSERT_ALL
+          facts:
+          - predicate: preferred_form
+            values:
+            - 单词
+            - 连写专名
+          - predicate: must_not_enter_current_review_batch
+            values:
+            - 短语
+            - 短句
+          - predicate: rule_authority
+            value: Owner 直接指令
+          - predicate: overrides
+            object: Controller 先前的形态多样性决策
+      source_payload: 这次反馈同时作为方法数据记录：**在当前母组织命名任务中，Owner-visible 候选优先采用单词/连写专名形态；短语/短句不进入当前审阅批次。** 这条规则来自 Owner 直接指令，优先于先前为了形态多样性而主动加入短语路线的
+        Controller 决策。
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: d6a6e4cee06f932e11a3056d81b60aa1bc9607ad4c49ee2b7cc25494d9aaaea9
+  backfill_record_sha256: 01cc74c9b76ef83ba126163a001f7b226dc1ac4ce09d8627f3932f63b5f7dc86
+- claim_id: NMC-0021
+  source:
+    source_repo: naming-blackboard
+    path: naming-blackboard/process-ledger-v2.md
+    frozen_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    selector: line:3
+    declared_line_anchor: L3
+    anchor_occurrence: 1
+    span_sha256: c4fa3734c8cbcdaceba1519c8ff514e6ff51179d8f96f0b9a65209756e714891
+    canonical_payload: '> 由命名协作组三份元层判定综合修订。v1（另一组 Agent 的产出）保留于 git 历史。'
+    fact_record_id: fact:615dcc35516d24cb0e7ac6fea41d347b63619302ea99c6e9b9509a9f36a2e5c6
+  git_source_introduction:
+    repository: naming-blackboard
+    commit: 27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-15T22:18:11+08:00'
+    committer_name: Yvan Lu
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-15T22:18:11+08:00'
+    commit_subject: 元层决策：三份判定 + 协议遗传账本 v2（保留核心、砍越权、补缺陷）
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:naming-blackboard:27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff:process-ledger-v2.md:L3
+    evidence_commands:
+    - git -C naming-blackboard blame --line-porcelain 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4 -L 3,3 -- process-ledger-v2.md
+    - git -C naming-blackboard log --format='%H%x09%an%x09%aI%x09%s' -L 3,3:process-ledger-v2.md 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: 76063f3f6276b3fd8b7b5a6073f240093241d2916e07e79142af4472dadf21a1
+- claim_id: NMC-0022
+  source:
+    source_repo: naming-blackboard
+    path: naming-blackboard/process-ledger-v2.md
+    frozen_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    selector: line:47
+    declared_line_anchor: L47
+    anchor_occurrence: 1
+    span_sha256: d1ccca7c7f0c398c932cd2ff9c98bca0f8d77940d9b86cba6175cb2c55ca099f
+    canonical_payload: '- **外部证据晋升闸**：无 >1 个独立 job 的外部证据，不得晋升 stable 规则'
+    fact_record_id: fact:91fca6cc6898ba95691f7512c0fc7581fae1feb910212eff7a0c4660fd1059a9
+  git_source_introduction:
+    repository: naming-blackboard
+    commit: 27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-15T22:18:11+08:00'
+    committer_name: Yvan Lu
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-15T22:18:11+08:00'
+    commit_subject: 元层决策：三份判定 + 协议遗传账本 v2（保留核心、砍越权、补缺陷）
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:naming-blackboard:27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff:process-ledger-v2.md:L47
+    evidence_commands:
+    - git -C naming-blackboard blame --line-porcelain 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4 -L 47,47 -- process-ledger-v2.md
+    - git -C naming-blackboard log --format='%H%x09%an%x09%aI%x09%s' -L 47,47:process-ledger-v2.md 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:91fca6cc6898ba95691f7512c0fc7581fae1feb910212eff7a0c4660fd1059a9
+        bounded_scope: blackboard 过程规则
+        invalidation_condition: 新 accepted delta 替代
+      operator: IF_THEN
+      observed_scope:
+      - blackboard 过程规则
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: independent_external_job_count
+          operator: <=
+          value: 1
+        conclusion:
+          operator: MUST_NOT
+          action: 晋升 stable 规则
+      source_payload: '- **外部证据晋升闸**：无 >1 个独立 job 的外部证据，不得晋升 stable 规则'
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: dbd74ed5c974d6294d1ee29837ae2cd3a97606e5bc745b5a9dc8f7a8211c645e
+  backfill_record_sha256: e88520b948040a61b80d6897b67a74c5fdffd8d8f1d384ca5ce56f33616b8af9
+- claim_id: NMC-0023
+  source:
+    source_repo: outer
+    path: NAMING_RECOVERY.md
+    frozen_revision: HEAD
+    selector: line:161
+    declared_line_anchor: L161
+    anchor_occurrence: 1
+    span_sha256: 50bb5e7c5f25a1ff0bd0575f5805ffee2c5a5b6472575a6b56c8864f6f5fdb30
+    canonical_payload: 当前 biggest unknown 已从“更隐性 morphology 是否能改善存活率”收敛为：**Owner 对 exact `.com` 的现实二级市场预算边界是多少，以及它在名称质量与低购置成本之间的优先级。**
+    fact_record_id: fact:1b161a9c32666f1153886772f55b49a02f8df61638c29a3fe8b04bc8affd2a42
+  git_source_introduction:
+    repository: outer
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:51:33+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:51:33+08:00'
+    commit_subject: 'naming: record micro-probe 010 escalation boundary'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:e2869b5c9807fe7c044b2ef059321b2457b367e4:NAMING_RECOVERY.md:L161
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 161,161 -- NAMING_RECOVERY.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 161,161:NAMING_RECOVERY.md HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  conditional_fact_extraction:
+    status: extracted_not_accepted
+    statement_canonical:
+      derivation_version: exact-anchor-conditional-v0.1
+      derivation_inputs:
+        anchor_fact_refs:
+        - fact:1b161a9c32666f1153886772f55b49a02f8df61638c29a3fe8b04bc8affd2a42
+        bounded_scope: RECOVERY 当前 next_action
+        invalidation_condition: Owner 给出预算与优先级决定
+      operator: IF_THEN
+      observed_scope:
+      - RECOVERY 当前 next_action
+      exposure_dependency: []
+      proposition_ast:
+        operator: IF_THEN
+        premise:
+          predicate: owner_budget_and_priority_decision
+          value: unresolved
+        conclusion:
+          operator: ASSERT_ALL
+          facts:
+          - predicate: biggest_unknown
+            value: exact .com 现实二级市场预算边界
+          - predicate: biggest_unknown
+            value: 名称质量与低购置成本之间的优先级
+      source_payload: 当前 biggest unknown 已从“更隐性 morphology 是否能改善存活率”收敛为：**Owner 对 exact `.com` 的现实二级市场预算边界是多少，以及它在名称质量与低购置成本之间的优先级。**
+      reverse_scan:
+        status: not_runnable
+        reason: K17 opposite/exception/successor scanner is not implemented; extraction is recorded but acceptance remains
+          blocked.
+      statement_canonical_sha256: d4da97888c1bbf6efa3937653068a3699b0ff4cbf76af35e8efd33931132e08b
+  backfill_record_sha256: 2c54c32c49963640b4dabde4b481ac3d3c626028a6d96e38eb7e0d339338084e
+- claim_id: NMC-0024
+  source:
+    source_repo: naming-blackboard
+    path: naming-blackboard/owner-decision.md
+    frozen_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    selector: line:49
+    declared_line_anchor: L49
+    anchor_occurrence: 1
+    span_sha256: d5bae823df9dbf146a2ccf89d76a57dac17404a2198755f1293daa120d680680
+    canonical_payload: '- 第一梯队 5 个：每行标「OK / 喜欢 / 不要」。'
+    fact_record_id: fact:1438c9acb76b8cee80586fdf14fedca17fe702338b01cc3c36177cef439a9be3
+  git_source_introduction:
+    repository: naming-blackboard
+    commit: 75635b911a61821c5795a5326601c2234caecd1d
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:11:54+08:00'
+    committer_name: Yvan Lu
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-16T00:11:54+08:00'
+    commit_subject: 三方审判汇总 + 存活短名单 + Owner 决策件（qoder 判决已落盘）
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:naming-blackboard:75635b911a61821c5795a5326601c2234caecd1d:owner-decision.md:L49
+    evidence_commands:
+    - git -C naming-blackboard blame --line-porcelain 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4 -L 49,49 -- owner-decision.md
+    - git -C naming-blackboard log --format='%H%x09%an%x09%aI%x09%s' -L 49,49:owner-decision.md 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: bca74daaeaff1f6c73b6bd0647b82099b7e4d97cad697f02eaa352f79c7e0071
+- claim_id: NMC-0025
+  source:
+    source_repo: outer
+    path: 02_Runtime/02_Tools/adaptive_naming/references/generation-capability-recovery-contract.md
+    frozen_revision: HEAD
+    selector: line:13
+    declared_line_anchor: L13
+    anchor_occurrence: 1
+    span_sha256: f315f471e1c80e6b0e06a2e1e18885e6264323e8ea1d97d2fad12cbf5fa45a13
+    canonical_payload: '> **任何新的 candidate generation 在开始前，必须先完成 Generation Contract。不得从 `generate N names`、`补一批名字`、`扩大候选池`
+      直接跳到生成。**'
+    fact_record_id: fact:0619902ca912c5e6e57e2f77b86e88708446beb3652c84547881677a5aa9e410
+  git_source_introduction:
+    repository: outer
+    commit: e69d1301360a923abf99d2e781deed49be0c8949
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:15+08:00'
+    committer_name: 一风
+    committer_email: 48049644+ff6962757@users.noreply.github.com
+    commit_time: '2026-09-14T01:06:15+08:00'
+    commit_subject: 'naming: add generation capability recovery contract'
+    commit_signature_status: unsigned
+    git_message_references: []
+    pull_request: null
+    pull_request_status: provenance_unknown; git history/commit message does not prove a PR
+    source_introduction_event_id: git-line-introduction:outer:e69d1301360a923abf99d2e781deed49be0c8949:02_Runtime/02_Tools/adaptive_naming/references/generation-capability-recovery-contract.md:L13
+    evidence_commands:
+    - git -C . blame --line-porcelain HEAD -L 13,13 -- 02_Runtime/02_Tools/adaptive_naming/references/generation-capability-recovery-contract.md
+    - git -C . log --format='%H%x09%an%x09%aI%x09%s' -L 13,13:02_Runtime/02_Tools/adaptive_naming/references/generation-capability-recovery-contract.md
+      HEAD
+  observation_provenance_backfill:
+    status: provenance_unknown
+    source_introduction_git_event: proven
+    origin_job_id: null
+    job_root_id: null
+    job_role: null
+    consolidation_derived: null
+    consolidation_derivation_roots: null
+    derivation_closure_hash: null
+    evidence_origin: null
+    observed_event_id: null
+    source_series_id: null
+    mirrors_of: null
+    provenance_record_hash: null
+    unknown_reason: Git proves the line-introduction commit, author metadata, and time only; it does not prove the producer
+      execution job, real-world/Owner event identity, mirror relation, or forward consolidation derivation closure required
+      by v8.
+  elicitation_backfill:
+    status: provenance_unknown
+    event_mode: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    no_display_issued_by: null
+    intake_issued_by: null
+    intake_record_hash: null
+    unknown_reason: No versioned event-intake/presentation registry or signed no-display receipt is present in Git history
+      for this anchor.
+  backfill_record_sha256: da65801499d5eb93ffab1112ea4337775d3fe855b8a15ae8b8a9cca3421b57a1

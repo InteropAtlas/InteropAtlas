@@ -1,0 +1,2171 @@
+document_role: reconsolidated_verifiable_traceability_ledger
+governance_status: draft
+schema_version: 0.3-provenance-reconsolidated
+canonical_state: false
+description: 由 naming-claims.yaml 的 25 条 Claim 重建；statement_canonical 从冻结 anchor 机械派生，job/event 仅记录 Git 可证实的引入事件，elicitation 不可重建时明确阻塞。
+snapshot_source:
+- source_id: outer
+  resolved_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+  root_hash: 65fa00353f80bdf402d345357f26786d260d72ea
+  observed_at: '2026-09-16T18:17:14+08:00'
+  resolver_version: git-snapshot-resolver-v0.1
+- source_id: naming-blackboard
+  resolved_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  root_hash: e4d80fba83987355cb9b5033042d5cd36a0ac6a8
+  observed_at: '2026-09-16T18:17:14+08:00'
+  resolver_version: git-snapshot-resolver-v0.1
+bundles:
+- id: BND-0001
+  repository: outer
+  path_prefix: NAMING_
+  artifact_class: current_state
+  archive_state: migration_source
+  evidence_state: enumerated_by_git_ls_files
+  purpose: 根命名入口与恢复文件
+- id: BND-0002
+  repository: outer
+  path_prefix: 03_Evolution/03_Decisions/naming-consolidation/
+  artifact_class: history
+  archive_state: decision_bundle
+  evidence_state: enumerated_by_git_ls_files
+  purpose: 提案审核合成 digest 与 Phase A 交付物
+- id: BND-0003
+  repository: outer
+  path_prefix: 02_Runtime/02_Tools/adaptive_naming/
+  artifact_class: method
+  archive_state: active_method_bundle
+  evidence_state: enumerated_by_git_ls_files
+  purpose: 生成能力恢复方法包
+- id: BND-0004
+  repository: outer
+  path_prefix: 03_Evolution/01_Research/03_Tests/organization-naming-411-
+  artifact_class: evidence
+  archive_state: test_evidence_bundle
+  evidence_state: enumerated_by_git_ls_files
+  purpose: 411 状态批次回归与过程证据
+- id: BND-0005
+  repository: naming-blackboard
+  path_prefix: .
+  artifact_class: evidence
+  archive_state: external_runtime_bundle
+  evidence_state: verified_external_revision
+  source_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+  purpose: 外部候选 Owner 决策协议审判与交接材料
+gaps:
+- id: UNRESOLVED-1
+  status: open
+  blocking: true
+  requires_owner: true
+  summary: 当前状态与 Owner Gate 尚未完成跨来源裁定
+  close_condition: 独立 Reviewer 裁定并在必要时由 Owner 确认
+- id: UNRESOLVED-2
+  status: open
+  blocking: true
+  requires_owner: true
+  summary: fresh clone 与灾难恢复是否必须包含黑板尚未决定
+  close_condition: Owner 决定恢复要求后评估技术方案
+- id: UNRESOLVED-3
+  status: open
+  blocking: true
+  requires_owner: true
+  summary: 是否授权新入口接管根入口与 RECOVERY 角色尚未决定
+  close_condition: 主测试全绿且获得 Owner/Governance 授权
+- id: GAP-01
+  status: open
+  blocking: true
+  requires_owner: true
+  summary: naming-blackboard 不在外层 clone 且当前没有可验证 remote
+  close_condition: Owner 定义恢复目标并授权备份或远端方案
+- id: GAP-LIVE-FRESHNESS
+  status: open
+  blocking: false
+  requires_owner: false
+  summary: GitHub Work Item 与外部 Owner 记录未完成实时刷新
+  close_condition: 定义并执行刷新契约
+migration:
+  phase: A
+  model: Add -> Compare -> Authorize -> Retire
+  candidate_view: 03_Evolution/03_Decisions/naming-consolidation/NAMING_STATUS.md
+  current_authority: none
+  state_inventory_policy: verifier 从 git ls-files 现场枚举并逐文件赋域，不把历史审核计数作为期望常量。
+  protected_existing_files:
+  - NAMING_INDEX.md
+  - NAMING_RECOVERY.md
+  permitted_existing_edits:
+  - 03_Evolution/03_Decisions/naming-consolidation/digest-ia-method.md
+  - 03_Evolution/03_Decisions/naming-consolidation/digest-blackboard.md
+  - 03_Evolution/03_Decisions/naming-consolidation/digest-owner-standard.md
+source_ledger:
+  path: 03_Evolution/03_Decisions/naming-consolidation/naming-claims.yaml
+  sha256: 3e79d739786a7d93a616e9e6c7bc0d83657e6d96cd2a687afbd9e2c5fe10c62b
+claims:
+- id: NMC-0001
+  statement: NAMING_RECOVERY 将当前目标记录为减少 Owner 注意力并提高真实产出效率。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 4
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_recovery_record
+  facet: goal
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: active
+  layer: L1
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: recovery_current
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L7
+    anchor_quote: 第一目标：减少 Owner 总注意力。第二目标：提高真实命名产出效率，而不是靠大规模低质量生成 + 末端筛选补救。
+    anchor_occurrence: 1
+    sha256: 294331121d348fb977610c4c67228423b2cd241999de9697791fc1e8623c8012
+  scope: 当前命名工作流
+  invalidation_condition: Owner 或治理来源改变目标
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:55db12dca8ae3d355e99962f56d16de6f4b2736bca95be763820a44d244874c7
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:55db12dca8ae3d355e99962f56d16de6f4b2736bca95be763820a44d244874c7
+      canonical_sentence: 第一目标：减少 Owner 总注意力。第二目标：提高真实命名产出效率，而不是靠大规模低质量生成 + 末端筛选补救。
+      protected_literals: []
+  statement_nl:
+    text: NAMING_RECOVERY 将当前目标记录为减少 Owner 注意力并提高真实产出效率。
+    text_sha256: a5837b88d7baacd5e4376d62132a1b973e548b4f35f06b505c9d08680cc6983b
+    proposal_id: reconsolidation-v0.1:NMC-0001
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L7
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L7
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0002
+  statement: RECOVERY 记录 Owner 的 OK、喜欢、不要及理由是主观质量标签。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 4
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_recovery_record
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: active
+  layer: L1
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: recovery_current
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L9
+    anchor_quote: 主观质量由 Owner 决定：`喜欢 / OK / 不要` 与自然语言理由就是训练标签，Controller 不另设“真正优秀”标准。
+    anchor_occurrence: 1
+    sha256: 0c98a447868e32a1bfcf8b7b0851fa3d40dd95091d5e94c5aea5bb24fce4ee8f
+  scope: 当前母组织命名评价
+  invalidation_condition: Owner 改变评价协议
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:6401456ad30c122bb214b6b0c8615eb7ba4e3d1b0734a5bf45da7626772232dc
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:6401456ad30c122bb214b6b0c8615eb7ba4e3d1b0734a5bf45da7626772232dc
+      canonical_sentence: 主观质量由 Owner 决定：`喜欢 / OK / 不要` 与自然语言理由就是训练标签，Controller 不另设“真正优秀”标准。
+      protected_literals:
+      - 喜欢 / OK / 不要
+  statement_nl:
+    text: RECOVERY 记录 Owner 的 OK、喜欢、不要及理由是主观质量标签。
+    text_sha256: 8c3fa8a2194b8b0b302ef18f5c7ecdfac4dd1f4a6938fc2857419f8afaaab417
+    proposal_id: reconsolidation-v0.1:NMC-0002
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L9
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L9
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0003
+  statement: RECOVERY 记录当前 Owner-visible 形态优先单词或连写专名。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 4
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_recovery_record
+  facet: guidance
+  artifact_class: constraint
+  decay_class: volatile
+  decision_relevance: active
+  layer: L1
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 30
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: recovery_current
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L11
+    anchor_quote: 当前母组织 Owner-visible 形态规则：优先单词 / 连写专名；多词短语和短句不进入当前审阅批次，除非 Owner 后续改变。
+    anchor_occurrence: 1
+    sha256: cf1ec0309cc63b9061b39543e92841a578cafd1e7fdf62294a3893bdbce09bb1
+  scope: 当前母组织 Owner-visible 批次
+  invalidation_condition: Owner 改变形态要求
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:8386218af8c4e9c1dc6b8be84e2cdaea83782fe855bb08005c6784df11713b9c
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:8386218af8c4e9c1dc6b8be84e2cdaea83782fe855bb08005c6784df11713b9c
+      canonical_sentence: 当前母组织 Owner-visible 形态规则：优先单词 / 连写专名；多词短语和短句不进入当前审阅批次，除非 Owner 后续改变。
+      protected_literals: []
+  statement_nl:
+    text: RECOVERY 记录当前 Owner-visible 形态优先单词或连写专名。
+    text_sha256: d02e1d5414e05e58ec44e2fd12635e5f91bdfe174098747edcf1b61fa49ed014
+    proposal_id: reconsolidation-v0.1:NMC-0003
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L11
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L11
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0004
+  statement: 任何 generate 前必须恢复生成能力包并创建 Generation Contract。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 2
+  authority_role: accepted_rule
+  source_of_truth_class: repository_method_contract
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: generation_recovery_contract
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L38
+    anchor_quote: v0.4.1 新增 **Generation Capability Recovery Gate**：任何 `generate` 前必须先恢复生成能力包并创建 Generation Contract；缺少 workflow patterns 或 construction portfolio 时不得生成。
+    anchor_occurrence: 1
+    sha256: 9447c1c86a934f17c2ca26f1e3328bc8155efbcca071378f5b3a3c488ed00377
+  scope: 所有新的候选生成
+  invalidation_condition: 已接受方法合同替代该 Gate
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:7a86850fd846f39c90e7a2056ccf945deaa92bca3fde249196fde5d379282a0c
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:7a86850fd846f39c90e7a2056ccf945deaa92bca3fde249196fde5d379282a0c
+      canonical_sentence: v0.4.1 新增 **Generation Capability Recovery Gate**：任何 `generate` 前必须先恢复生成能力包并创建 Generation Contract；缺少 workflow patterns 或 construction portfolio 时不得生成。
+      protected_literals:
+      - generate
+  statement_nl:
+    text: 任何 generate 前必须恢复生成能力包并创建 Generation Contract。
+    text_sha256: f18719272b14b2c73f00b1e3e1e7559690add449d6da128ea318477674119d80
+    proposal_id: reconsolidation-v0.1:NMC-0004
+    bound_literals:
+    - generate
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: fadd2c308e4ff34514a1c661c7fceb5205ff9541
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:21:11+08:00'
+    commit_subject: 'naming: checkpoint first transformation rescue yield'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:fadd2c308e4ff34514a1c661c7fceb5205ff9541:NAMING_RECOVERY.md:L38
+    commit: fadd2c308e4ff34514a1c661c7fceb5205ff9541
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L38
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0005
+  statement: RECOVERY 的 DELIVERY-411-010 记录为 0 个可行 survivor、0 个 Owner-visible 新候选。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 4
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_recovery_record
+  facet: output
+  artifact_class: current_state
+  decay_class: volatile
+  decision_relevance: current
+  layer: L0
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 14
+  conflict_with:
+  - NMC-0013
+  - NMC-0017
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: recovery_current
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L148
+    anchor_quote: 结果：0个 realistically feasible survivor，0个 Owner-visible 新候选。既有 Recenvia 仍只作为 preliminary internal survivor，不因本轮失败自动升级。
+    anchor_occurrence: 1
+    sha256: 09405a5ae9904dccaea3b867e448b44ef83e2088f04f14544d1f8c216190133d
+  scope: DELIVERY-411-010 lineage
+  invalidation_condition: 记录新的 Owner-visible 候选
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:f8dc0e021c13d4326e372c28d7cb19ed756191ca4fdee175a53aa45b80516267
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:f8dc0e021c13d4326e372c28d7cb19ed756191ca4fdee175a53aa45b80516267
+      canonical_sentence: 结果：0个 realistically feasible survivor，0个 Owner-visible 新候选。既有 Recenvia 仍只作为 preliminary internal survivor，不因本轮失败自动升级。
+      protected_literals: []
+  statement_nl:
+    text: RECOVERY 的 DELIVERY-411-010 记录为 0 个可行 survivor、0 个 Owner-visible 新候选。
+    text_sha256: ab189b885c27f1ffaba626a5fbd0392607a831068aab659191ffd689e1d1dc3c
+    proposal_id: reconsolidation-v0.1:NMC-0005
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:51:33+08:00'
+    commit_subject: 'naming: record micro-probe 010 escalation boundary'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:e2869b5c9807fe7c044b2ef059321b2457b367e4:NAMING_RECOVERY.md:L148
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L148
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0006
+  statement: RECOVERY 记录停止静默生成，下一步等待 Owner 判断预算边界。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 4
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_recovery_record
+  facet: runtime
+  artifact_class: current_state
+  decay_class: volatile
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: true
+  owner_blocking: true
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 7
+  conflict_with:
+  - NMC-0013
+  - NMC-0017
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: recovery_current
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L152
+    anchor_quote: 上一版预先承诺的停止条件已经触发。Controller 不继续生成、不恢复 G0–G8、不再用更严格筛选制造“进展”。
+    anchor_occurrence: 1
+    sha256: 40bec5e8b24e36ea1b8305b88f0fe63683991c36882aae45e07da290d1f10ba2
+  scope: RECOVERY 当前 next_action
+  invalidation_condition: Owner 更新预算优先级或下一动作
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:49dbb4db4a296e134dce99061b586903249373cd8adb97313dd8d523fca7a568
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:49dbb4db4a296e134dce99061b586903249373cd8adb97313dd8d523fca7a568
+      canonical_sentence: 上一版预先承诺的停止条件已经触发。Controller 不继续生成、不恢复 G0–G8、不再用更严格筛选制造“进展”。
+      protected_literals: []
+  statement_nl:
+    text: RECOVERY 记录停止静默生成，下一步等待 Owner 判断预算边界。
+    text_sha256: 595dd835da695749f5420f93147a194bfe8743a427279dd4d8912404d8831050
+    proposal_id: reconsolidation-v0.1:NMC-0006
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:51:33+08:00'
+    commit_subject: 'naming: record micro-probe 010 escalation boundary'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:e2869b5c9807fe7c044b2ef059321b2457b367e4:NAMING_RECOVERY.md:L152
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L152
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0007
+  statement: generate 前能力包第 1 项是 NAMING_RECOVERY.md。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 2
+  authority_role: accepted_rule
+  source_of_truth_class: repository_method_contract
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: generation_capability_packet
+  capability_packet_item: true
+  render_path: NAMING_RECOVERY.md
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L167
+    anchor_quote: 1. 本 `NAMING_RECOVERY.md`；
+    anchor_occurrence: 1
+    sha256: f72e1ac9c9d727697becfbe1252a4a95be86e4376de93ba60d61f45ef33ccfca
+  scope: generate 前置读取
+  invalidation_condition: RECOVERY §9 被授权替代
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:4fab1822e46e6a013502b1cefd4abf1ffcde5977a95eb15aa198943ea4ff462d
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:4fab1822e46e6a013502b1cefd4abf1ffcde5977a95eb15aa198943ea4ff462d
+      canonical_sentence: 1. 本 `NAMING_RECOVERY.md`；
+      protected_literals:
+      - NAMING_RECOVERY
+      - NAMING_RECOVERY.md
+  statement_nl:
+    text: generate 前能力包第 1 项是 NAMING_RECOVERY.md。
+    text_sha256: c9e1a5a3b1180adc035036636aff9d99e11e4dd7a004c9f9a550737aee61b652
+    proposal_id: reconsolidation-v0.1:NMC-0007
+    bound_literals:
+    - NAMING_RECOVERY
+    - NAMING_RECOVERY.md
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L167
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L167
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0008
+  statement: generate 前能力包第 2 项是 Adaptive Naming SKILL.md。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 2
+  authority_role: accepted_rule
+  source_of_truth_class: repository_method_contract
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: generation_capability_packet
+  capability_packet_item: true
+  render_path: 02_Runtime/02_Tools/adaptive_naming/SKILL.md
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L168
+    anchor_quote: 2. `02_Runtime/02_Tools/adaptive_naming/SKILL.md`；
+    anchor_occurrence: 1
+    sha256: 0d67ac34f14d436daba441370f5a9d5998932dd84a927574f9361f13e60c4a07
+  scope: generate 前置读取
+  invalidation_condition: RECOVERY §9 被授权替代
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:28b6976d3f46041f2bbec9478577aa86e09eeb2913ebcbd672760292bd83d681
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:28b6976d3f46041f2bbec9478577aa86e09eeb2913ebcbd672760292bd83d681
+      canonical_sentence: 2. `02_Runtime/02_Tools/adaptive_naming/SKILL.md`；
+      protected_literals:
+      - adaptive_naming
+      - 02_Runtime/02_Tools/adaptive_naming/SKILL.md
+  statement_nl:
+    text: generate 前能力包第 2 项是 Adaptive Naming SKILL.md。
+    text_sha256: 17c284613a85cfdba6bb3fe73b6c57c560d2e20b591d1b3da8043257170f2a8d
+    proposal_id: reconsolidation-v0.1:NMC-0008
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L168
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L168
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0009
+  statement: generate 前能力包第 3 项是 word-formation-strategies.md。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 2
+  authority_role: accepted_rule
+  source_of_truth_class: repository_method_contract
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: generation_capability_packet
+  capability_packet_item: true
+  render_path: 02_Runtime/02_Tools/adaptive_naming/references/word-formation-strategies.md
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L169
+    anchor_quote: 3. `references/word-formation-strategies.md`；
+    anchor_occurrence: 1
+    sha256: 55c57faea484f53ca0fa2a1596e7e73d87b166d741e87173ff928c037512d855
+  scope: generate 前置读取
+  invalidation_condition: RECOVERY §9 被授权替代
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:a6f4a029cae6ed348b82d41b37819fe8a867c382b2eb4844f9010b823ec8ca5a
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:a6f4a029cae6ed348b82d41b37819fe8a867c382b2eb4844f9010b823ec8ca5a
+      canonical_sentence: 3. `references/word-formation-strategies.md`；
+      protected_literals:
+      - references/word-formation-strategies.md
+  statement_nl:
+    text: generate 前能力包第 3 项是 word-formation-strategies.md。
+    text_sha256: 6ffd4b516b2b40277fa3569688952ccf0f2ca5f053b6d40a42064e086f9a6cab
+    proposal_id: reconsolidation-v0.1:NMC-0009
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L169
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L169
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0010
+  statement: generate 前能力包第 4 项是 generation-capability-recovery-contract.md。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 2
+  authority_role: accepted_rule
+  source_of_truth_class: repository_method_contract
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: generation_capability_packet
+  capability_packet_item: true
+  render_path: 02_Runtime/02_Tools/adaptive_naming/references/generation-capability-recovery-contract.md
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L170
+    anchor_quote: 4. `references/generation-capability-recovery-contract.md`；
+    anchor_occurrence: 1
+    sha256: 6b00cb5bcda27e3e3bae6f164eefb8798ac38a634f6d974e209d267d39b6681e
+  scope: generate 前置读取
+  invalidation_condition: RECOVERY §9 被授权替代
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:8b4b8f4e9adae49892dcc67229fdb7cfb29b6e21a77cb0d0d69f7fb9e039e220
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:8b4b8f4e9adae49892dcc67229fdb7cfb29b6e21a77cb0d0d69f7fb9e039e220
+      canonical_sentence: 4. `references/generation-capability-recovery-contract.md`；
+      protected_literals:
+      - references/generation-capability-recovery-contract.md
+  statement_nl:
+    text: generate 前能力包第 4 项是 generation-capability-recovery-contract.md。
+    text_sha256: b1176dadd60adc1356db8dde467d21d217ffbfaa8ccbc1e2181f9c17b9dcdb9e
+    proposal_id: reconsolidation-v0.1:NMC-0010
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L170
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L170
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0011
+  statement: generate 前能力包第 5 项是当前 Owner 反馈与 Name Job 必要上下文。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 2
+  authority_role: accepted_rule
+  source_of_truth_class: repository_method_contract
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: partial
+  lineage: generation_capability_packet
+  capability_packet_item: true
+  render_path: GAP-LIVE-FRESHNESS
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L171
+    anchor_quote: 5. 当前任务直接 Owner 反馈 / Name Job 必要上下文。
+    anchor_occurrence: 1
+    sha256: bf5112f39168aa9ba45d36c027507e2efd43084a1943e82ec782feaf6f92acd1
+  scope: generate 前置读取
+  invalidation_condition: 建立完整实时 Owner/Name Job 指针
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:d41a6021574d07755d81e00a33f835cd78353cf4d9a8677e7b34d6fcd077a09c
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:d41a6021574d07755d81e00a33f835cd78353cf4d9a8677e7b34d6fcd077a09c
+      canonical_sentence: 5. 当前任务直接 Owner 反馈 / Name Job 必要上下文。
+      protected_literals: []
+  statement_nl:
+    text: generate 前能力包第 5 项是当前 Owner 反馈与 Name Job 必要上下文。
+    text_sha256: a5cfa84969421fb213dd96b5c449b4b5f123cd214e6bed2ad672b34de780d6c1
+    proposal_id: reconsolidation-v0.1:NMC-0011
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:38+08:00'
+    commit_subject: 'naming: recover generation capability before new batches'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:f34c74b8b7a5f67338799abdb5cb7d817e3f285c:NAMING_RECOVERY.md:L171
+    commit: f34c74b8b7a5f67338799abdb5cb7d817e3f285c
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L171
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0012
+  statement: 只恢复状态而未恢复生成能力时，不得开始生成。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 2
+  authority_role: accepted_rule
+  source_of_truth_class: repository_method_contract
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: generation_capability_packet
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L173
+    anchor_quote: 只恢复状态、不恢复生成能力，不得开始生成。
+    anchor_occurrence: 1
+    sha256: 72946769e1ec6d1d154f11784e38f6eccc45b97b3d14dd258cb754b38ac8b0fb
+  scope: 所有 generate 动作
+  invalidation_condition: 已接受方法合同明确替代
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:a015e5d796683eed622d52295d862287c290ef972c7209682d5150c237aea4c1
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:a015e5d796683eed622d52295d862287c290ef972c7209682d5150c237aea4c1
+      canonical_sentence: 只恢复状态、不恢复生成能力，不得开始生成。
+      protected_literals: []
+  statement_nl:
+    text: 只恢复状态而未恢复生成能力时，不得开始生成。
+    text_sha256: 9d414349f34ab925a69894acdd634b2108be6d3f08a0457af7ff1d1141d71eba
+    proposal_id: reconsolidation-v0.1:NMC-0012
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: 979528a5c68aaa831c52187446e702162d2e31b8
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:16:15+08:00'
+    commit_subject: 'naming: checkpoint v0.4.1 production restart'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:979528a5c68aaa831c52187446e702162d2e31b8:NAMING_RECOVERY.md:L173
+    commit: 979528a5c68aaa831c52187446e702162d2e31b8
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L173
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0013
+  statement: 黑板候选池记录该批次已按 Owner 指示暂停并保留。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 3
+  authority_role: mirrors_pointer
+  source_of_truth_class: runtime_external_repo
+  facet: runtime
+  artifact_class: current_state
+  decay_class: volatile
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: true
+  owner_blocking: true
+  evidence_state: verified_external_revision
+  freshness_state: current
+  review_due: false
+  review_interval_days: 7
+  conflict_with:
+  - NMC-0005
+  - NMC-0006
+  - NMC-0017
+  superseded_by: null
+  reconstructability: unavailable_from_outer_clone
+  lineage: blackboard_candidate_pool
+  source:
+    source_repo: naming-blackboard
+    source_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    path: naming-blackboard/candidates.md
+    line_anchor: L3
+    anchor_quote: '> 状态：**已暂停**。Owner 2026-09-16 指示：「这批还行，先存着作为候选，暂停」。'
+    anchor_occurrence: 1
+    sha256: c6f42146c66e8c94e3e09560dd59699ec5c754355a6cd5bf7f017b4dbfcac055
+  scope: blackboard_candidate_pool lineage
+  invalidation_condition: 黑板记录 Owner 再启动或替代决策
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:23528b9e14e32bdddecbcb3c01fb2e82d72867cf328a657c8496249f92e127d1
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:23528b9e14e32bdddecbcb3c01fb2e82d72867cf328a657c8496249f92e127d1
+      canonical_sentence: '> 状态：**已暂停**。Owner 2026-09-16 指示：「这批还行，先存着作为候选，暂停」。'
+      protected_literals:
+      - '2026'
+      - 09
+      - '16'
+  statement_nl:
+    text: 黑板候选池记录该批次已按 Owner 指示暂停并保留。
+    text_sha256: ba418912dee700b672b6a95c5d9e621190aa1d030b62f35e655c95e525269903
+    proposal_id: reconsolidation-v0.1:NMC-0013
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: naming-blackboard
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:14:27+08:00'
+    commit_subject: 存候选池（candidates.md，14 存活）并暂停
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:naming-blackboard:17ce61a7d94a59ad590ad66c364661b85f51a58c:candidates.md:L3
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    repository: naming-blackboard
+    source_path: naming-blackboard/candidates.md
+    line_anchor: L3
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0014
+  statement: 黑板候选池记录 35 个原始候选。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 3
+  authority_role: mirrors_pointer
+  source_of_truth_class: runtime_external_repo
+  facet: output
+  artifact_class: candidate_pool
+  decay_class: volatile
+  decision_relevance: evidence
+  layer: L2
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_external_revision
+  freshness_state: current
+  review_due: false
+  review_interval_days: 14
+  conflict_with: []
+  superseded_by: null
+  reconstructability: unavailable_from_outer_clone
+  lineage: blackboard_candidate_pool
+  source:
+    source_repo: naming-blackboard
+    source_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    path: naming-blackboard/candidates.md
+    line_anchor: L6
+    anchor_quote: '## 完整候选（35 个，原始产物）'
+    anchor_occurrence: 1
+    sha256: dabfcb437dbc8043c00f79718d844b51f0d78f23b2ef20055f14bdf0069a939e
+  scope: blackboard 原始产物
+  invalidation_condition: 黑板候选池 revision 改变
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:bf47772bef612662f2cd6a967bfaf1a08a288ec32f078157bf8326179cce77de
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:bf47772bef612662f2cd6a967bfaf1a08a288ec32f078157bf8326179cce77de
+      canonical_sentence: '## 完整候选（35 个，原始产物）'
+      protected_literals:
+      - '35'
+  statement_nl:
+    text: 黑板候选池记录 35 个原始候选。
+    text_sha256: b5f386ee74274d4e205c840416b287d7c294085060d8e2040edc5970b7c00ab5
+    proposal_id: reconsolidation-v0.1:NMC-0014
+    bound_literals:
+    - '35'
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: naming-blackboard
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:14:27+08:00'
+    commit_subject: 存候选池（candidates.md，14 存活）并暂停
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:naming-blackboard:17ce61a7d94a59ad590ad66c364661b85f51a58c:candidates.md:L6
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    repository: naming-blackboard
+    source_path: naming-blackboard/candidates.md
+    line_anchor: L6
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0015
+  statement: 黑板候选池记录 14 个三方审判存活候选。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 3
+  authority_role: mirrors_pointer
+  source_of_truth_class: runtime_external_repo
+  facet: output
+  artifact_class: candidate_pool
+  decay_class: volatile
+  decision_relevance: current
+  layer: L0
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_external_revision
+  freshness_state: current
+  review_due: false
+  review_interval_days: 14
+  conflict_with: []
+  superseded_by: null
+  reconstructability: unavailable_from_outer_clone
+  lineage: blackboard_candidate_pool
+  source:
+    source_repo: naming-blackboard
+    source_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    path: naming-blackboard/candidates.md
+    line_anchor: L11
+    anchor_quote: '## 经三方审判的存活候选（14 个，无一方判致命）'
+    anchor_occurrence: 1
+    sha256: f056f916b008b7f7b89fe6b6e627095999bcc3efc2527d388aab06bd013c071a
+  scope: blackboard_candidate_pool lineage
+  invalidation_condition: 黑板候选池 revision 改变
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:4b4f6959220694b6198759ad01aaec7eec947019cad8cb85b06787616cba2371
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:4b4f6959220694b6198759ad01aaec7eec947019cad8cb85b06787616cba2371
+      canonical_sentence: '## 经三方审判的存活候选（14 个，无一方判致命）'
+      protected_literals:
+      - '14'
+  statement_nl:
+    text: 黑板候选池记录 14 个三方审判存活候选。
+    text_sha256: b305e105627b197eef7af7e5bce2cd99a2753e23139e4313c80172bce134312b
+    proposal_id: reconsolidation-v0.1:NMC-0015
+    bound_literals:
+    - '14'
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: naming-blackboard
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:14:27+08:00'
+    commit_subject: 存候选池（candidates.md，14 存活）并暂停
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:naming-blackboard:17ce61a7d94a59ad590ad66c364661b85f51a58c:candidates.md:L11
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    repository: naming-blackboard
+    source_path: naming-blackboard/candidates.md
+    line_anchor: L11
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0016
+  statement: 黑板标记全部候选的商标注册库状态未评估，存活不等于商标可用。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 3
+  authority_role: mirrors_pointer
+  source_of_truth_class: runtime_external_repo
+  facet: runtime
+  artifact_class: constraint
+  decay_class: volatile
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_external_revision
+  freshness_state: current
+  review_due: false
+  review_interval_days: 7
+  conflict_with: []
+  superseded_by: null
+  reconstructability: unavailable_from_outer_clone
+  lineage: blackboard_candidate_pool
+  source:
+    source_repo: naming-blackboard
+    source_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    path: naming-blackboard/candidates.md
+    line_anchor: L39
+    anchor_quote: '- 商标注册库（HC-TM-REGISTRABILITY）对全部候选「未评估」→ **「存活」≠ 商标可用**。'
+    anchor_occurrence: 1
+    sha256: b1c0e754c273b650f8a776c01417d610ffe87d1416e1a5cd2e88a50eec38bae2
+  scope: blackboard 候选现实可用性
+  invalidation_condition: 完成商标注册可用性核查
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:666a439d4ef6af28723ba393dc11feae8cfe562d84510fffbcb50c98dd9cbe8d
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:666a439d4ef6af28723ba393dc11feae8cfe562d84510fffbcb50c98dd9cbe8d
+      canonical_sentence: '- 商标注册库（HC-TM-REGISTRABILITY）对全部候选「未评估」→ **「存活」≠ 商标可用**。'
+      protected_literals: []
+  statement_nl:
+    text: 黑板标记全部候选的商标注册库状态未评估，存活不等于商标可用。
+    text_sha256: 5bc468b45eb2aac8d69237d99a6a7ac7a573ccaf25f911ea14234a02b32b6832
+    proposal_id: reconsolidation-v0.1:NMC-0016
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: naming-blackboard
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:14:27+08:00'
+    commit_subject: 存候选池（candidates.md，14 存活）并暂停
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:naming-blackboard:17ce61a7d94a59ad590ad66c364661b85f51a58c:candidates.md:L39
+    commit: 17ce61a7d94a59ad590ad66c364661b85f51a58c
+    repository: naming-blackboard
+    source_path: naming-blackboard/candidates.md
+    line_anchor: L39
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0017
+  statement: organization-naming-411-state 将任务状态记录为 process_review。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 3
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_test_state
+  facet: runtime
+  artifact_class: current_state
+  decay_class: volatile
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 7
+  conflict_with:
+  - NMC-0005
+  - NMC-0006
+  - NMC-0013
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: organization_naming_411_state_v99
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: 03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+    line_anchor: L8
+    anchor_quote: '  status: process_review'
+    anchor_occurrence: 1
+    sha256: 63c032623aff7229023f308afd3bfbbeb1ee078ebc81a46e1b906711d4a0ef1d
+  scope: organization-naming-411-state snapshot 99
+  invalidation_condition: 状态快照更新
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:e1795fc3a649364949db2ef5ad70e6de437b582c23d6cb72b5ab91997441fdc3
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:e1795fc3a649364949db2ef5ad70e6de437b582c23d6cb72b5ab91997441fdc3
+      canonical_sentence: '  status: process_review'
+      protected_literals:
+      - process_review
+  statement_nl:
+    text: organization-naming-411-state 将任务状态记录为 process_review。
+    text_sha256: 7cd71ec652f1ff0ff13e201e72f99d6d4e9e79b412d899fe519ee203461c4cfa
+    proposal_id: reconsolidation-v0.1:NMC-0017
+    bound_literals:
+    - process_review
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: 28a2883e385386075c8ed111c3e2436c92ee7c2f
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-11T22:16:08+08:00'
+    commit_subject: 'docs(naming): pause generation for #411 process review'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:28a2883e385386075c8ed111c3e2436c92ee7c2f:03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml:L8
+    commit: 28a2883e385386075c8ed111c3e2436c92ee7c2f
+    repository: outer
+    source_path: 03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+    line_anchor: L8
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0018
+  statement: organization-naming-411-state 明确记录 generation_paused 为 true。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 3
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_test_state
+  facet: runtime
+  artifact_class: current_state
+  decay_class: volatile
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 7
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: organization_naming_411_state_v99
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: 03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+    line_anchor: L60
+    anchor_quote: '  generation_paused: true'
+    anchor_occurrence: 1
+    sha256: d311fccd62c0bbb15c05ef42357ee0caa7e44122169634ec41978de6840bdf51
+  scope: organization-naming-411-state snapshot 99
+  invalidation_condition: 状态快照更新
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:04b718dc556ff0d411c8e7fa30c4c5024b798410ae4ba6f8392ed981bba8c3c3
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:04b718dc556ff0d411c8e7fa30c4c5024b798410ae4ba6f8392ed981bba8c3c3
+      canonical_sentence: '  generation_paused: true'
+      protected_literals:
+      - 'true'
+      - generation_paused
+  statement_nl:
+    text: organization-naming-411-state 明确记录 generation_paused 为 true。
+    text_sha256: 4833630ea9283ca3ea51026e2b73f55453364208fdbcc59c06974fd7cec7b09c
+    proposal_id: reconsolidation-v0.1:NMC-0018
+    bound_literals:
+    - 'true'
+    - generation_paused
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: 28a2883e385386075c8ed111c3e2436c92ee7c2f
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-11T22:16:08+08:00'
+    commit_subject: 'docs(naming): pause generation for #411 process review'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:28a2883e385386075c8ed111c3e2436c92ee7c2f:03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml:L60
+    commit: 28a2883e385386075c8ed111c3e2436c92ee7c2f
+    repository: outer
+    source_path: 03_Evolution/01_Research/03_Tests/organization-naming-411-state.yaml
+    line_anchor: L60
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0019
+  statement: 方法线审阅批次记录 16 个候选及其本轮 practical screening。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 3
+  authority_role: primary_source
+  source_of_truth_class: repository_test_evidence
+  facet: output
+  artifact_class: candidate_pool
+  decay_class: volatile
+  decision_relevance: evidence
+  layer: L2
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 30
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: owner_review_batch_001
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: 03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+    line_anchor: L5
+    anchor_quote: 当前保留的16个名称均已完成本轮授权的 practical screening：名称本体/组织尺度、明显读写问题、exact/material identity、exact `.com`、轻量公共商标风险及批次去重。其 exact `.com` 在本轮集中展示前均已观察为可直接注册（未购买）。轻量商标筛查不是律师 clearance，也不保证注册成功；Owner 标记 OK/喜欢后才对高价值候选做更深辖区核查。
+    anchor_occurrence: 1
+    sha256: 4cb350c13050d243ab0e8017f025fccda673eb9904f676e4c656b5f1f4f65222
+  scope: owner_review_batch_001 lineage
+  invalidation_condition: 批次来源被明确撤销或替代
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:88aa9f29026373cdf7ec06f7c13bea145833a71fda50ce9cfa86854670bb81f4
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:88aa9f29026373cdf7ec06f7c13bea145833a71fda50ce9cfa86854670bb81f4
+      canonical_sentence: 当前保留的16个名称均已完成本轮授权的 practical screening：名称本体/组织尺度、明显读写问题、exact/material identity、exact `.com`、轻量公共商标风险及批次去重。其 exact `.com` 在本轮集中展示前均已观察为可直接注册（未购买）。轻量商标筛查不是律师 clearance，也不保证注册成功；Owner 标记 OK/喜欢后才对高价值候选做更深辖区核查。
+      protected_literals:
+      - .com
+  statement_nl:
+    text: 方法线审阅批次记录 16 个候选及其本轮 practical screening。
+    text_sha256: 9d6159c32f40df1b0a202c593cc32a207c1cedd8ab0eb8cec59f9cc4272fbc73
+    proposal_id: reconsolidation-v0.1:NMC-0019
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: 157d302c7e07a36f586b8183330c521da92555f6
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T00:33:07+08:00'
+    commit_subject: 'direction(#411): remove all phrase-form names from Owner review batch'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:157d302c7e07a36f586b8183330c521da92555f6:03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md:L5
+    commit: 157d302c7e07a36f586b8183330c521da92555f6
+    repository: outer
+    source_path: 03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+    line_anchor: L5
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0020
+  statement: 方法线记录当前母组织的 Owner-visible 形态规则来自 Owner 直接指令。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 4
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_test_evidence
+  facet: guidance
+  artifact_class: constraint
+  decay_class: volatile
+  decision_relevance: active
+  layer: L1
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 30
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: owner_review_batch_001
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: 03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+    line_anchor: L34
+    anchor_quote: 这次反馈同时作为方法数据记录：**在当前母组织命名任务中，Owner-visible 候选优先采用单词/连写专名形态；短语/短句不进入当前审阅批次。** 这条规则来自 Owner 直接指令，优先于先前为了形态多样性而主动加入短语路线的 Controller 决策。
+    anchor_occurrence: 1
+    sha256: 34165d5c3a94535ea508378d9ea5fef624619b9121e35fced126f0c5c56769cd
+  scope: 当前母组织审阅批次
+  invalidation_condition: Owner 改变形态要求
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:c7425209c578e6706a52fd485684526e41ace969cb86bcca923de00a90193163
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:c7425209c578e6706a52fd485684526e41ace969cb86bcca923de00a90193163
+      canonical_sentence: 这次反馈同时作为方法数据记录：**在当前母组织命名任务中，Owner-visible 候选优先采用单词/连写专名形态；短语/短句不进入当前审阅批次。** 这条规则来自 Owner 直接指令，优先于先前为了形态多样性而主动加入短语路线的 Controller 决策。
+      protected_literals: []
+  statement_nl:
+    text: 方法线记录当前母组织的 Owner-visible 形态规则来自 Owner 直接指令。
+    text_sha256: 56ae33b1ee1437ed8e03e7b77f462e36c0ef51c19448056e550af1b61b6a7213
+    proposal_id: reconsolidation-v0.1:NMC-0020
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: 157d302c7e07a36f586b8183330c521da92555f6
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T00:33:07+08:00'
+    commit_subject: 'direction(#411): remove all phrase-form names from Owner review batch'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:157d302c7e07a36f586b8183330c521da92555f6:03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md:L34
+    commit: 157d302c7e07a36f586b8183330c521da92555f6
+    repository: outer
+    source_path: 03_Evolution/01_Research/03_Tests/organization-naming-411-owner-review-batch-001.zh-CN.md
+    line_anchor: L34
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0021
+  statement: process-ledger-v2 说明 v1 保留于 git 历史。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 4
+  authority_role: historical_snapshot
+  source_of_truth_class: runtime_external_repo
+  facet: guidance
+  artifact_class: history
+  decay_class: durable
+  decision_relevance: historical
+  layer: L3
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_external_revision
+  freshness_state: current
+  review_due: false
+  review_interval_days: 180
+  conflict_with: []
+  superseded_by: naming-blackboard/process-ledger-v2.md
+  reconstructability: external_git_history_only
+  lineage: blackboard_process_ledger
+  source:
+    source_repo: naming-blackboard
+    source_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    path: naming-blackboard/process-ledger-v2.md
+    line_anchor: L3
+    anchor_quote: '> 由命名协作组三份元层判定综合修订。v1（另一组 Agent 的产出）保留于 git 历史。'
+    anchor_occurrence: 1
+    sha256: c4fa3734c8cbcdaceba1519c8ff514e6ff51179d8f96f0b9a65209756e714891
+  scope: blackboard 过程协议历史
+  invalidation_condition: 黑板 git 历史不可恢复
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:72445097659774c336c21ef6c79a031059b791a8040feb56ab8a6fa075c02eb4
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:72445097659774c336c21ef6c79a031059b791a8040feb56ab8a6fa075c02eb4
+      canonical_sentence: '> 由命名协作组三份元层判定综合修订。v1（另一组 Agent 的产出）保留于 git 历史。'
+      protected_literals: []
+  statement_nl:
+    text: process-ledger-v2 说明 v1 保留于 git 历史。
+    text_sha256: 166b66bd961efa7da5f2965587b18235114bedb4118e2adcd0b364208a5e4522
+    proposal_id: reconsolidation-v0.1:NMC-0021
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: naming-blackboard
+    commit: 27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-15T22:18:11+08:00'
+    commit_subject: 元层决策：三份判定 + 协议遗传账本 v2（保留核心、砍越权、补缺陷）
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:naming-blackboard:27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff:process-ledger-v2.md:L3
+    commit: 27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff
+    repository: naming-blackboard
+    source_path: naming-blackboard/process-ledger-v2.md
+    line_anchor: L3
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0022
+  statement: 黑板过程账本规定无超过一个独立 job 的外部证据不得晋升 stable 规则。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 3
+  authority_role: mirrors_pointer
+  source_of_truth_class: runtime_external_repo
+  facet: guidance
+  artifact_class: method
+  decay_class: durable
+  decision_relevance: active
+  layer: L1
+  blocking: false
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_external_revision
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: unavailable_from_outer_clone
+  lineage: blackboard_process_ledger
+  source:
+    source_repo: naming-blackboard
+    source_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    path: naming-blackboard/process-ledger-v2.md
+    line_anchor: L47
+    anchor_quote: '- **外部证据晋升闸**：无 >1 个独立 job 的外部证据，不得晋升 stable 规则'
+    anchor_occurrence: 1
+    sha256: d1ccca7c7f0c398c932cd2ff9c98bca0f8d77940d9b86cba6175cb2c55ca099f
+  scope: blackboard 过程规则
+  invalidation_condition: 新 accepted delta 替代
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:c37d85515ae39f0a7c8677d104f27e1988e758b917b94003d2929b66785b11da
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:c37d85515ae39f0a7c8677d104f27e1988e758b917b94003d2929b66785b11da
+      canonical_sentence: '- **外部证据晋升闸**：无 >1 个独立 job 的外部证据，不得晋升 stable 规则'
+      protected_literals:
+      - '1'
+  statement_nl:
+    text: 黑板过程账本规定无超过一个独立 job 的外部证据不得晋升 stable 规则。
+    text_sha256: d452b3aa0d739764a20f78698709769fda9561ff13890a9d0c1c311f72d0e557
+    proposal_id: reconsolidation-v0.1:NMC-0022
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: naming-blackboard
+    commit: 27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-15T22:18:11+08:00'
+    commit_subject: 元层决策：三份判定 + 协议遗传账本 v2（保留核心、砍越权、补缺陷）
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:naming-blackboard:27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff:process-ledger-v2.md:L47
+    commit: 27f9c25dc66489eb2be26f2e4ee16ed7ba7747ff
+    repository: naming-blackboard
+    source_path: naming-blackboard/process-ledger-v2.md
+    line_anchor: L47
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0023
+  statement: RECOVERY 记录当前最大未知是 exact .com 二级市场预算与质量/成本优先级。
+  claim_type: fact
+  assertion_mode: conditional
+  authority_tier: 4
+  authority_role: mirrors_pointer
+  source_of_truth_class: repository_recovery_record
+  facet: runtime
+  artifact_class: current_state
+  decay_class: volatile
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: true
+  owner_blocking: true
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 7
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: recovery_current
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: NAMING_RECOVERY.md
+    line_anchor: L161
+    anchor_quote: 当前 biggest unknown 已从“更隐性 morphology 是否能改善存活率”收敛为：**Owner 对 exact `.com` 的现实二级市场预算边界是多少，以及它在名称质量与低购置成本之间的优先级。**
+    anchor_occurrence: 1
+    sha256: 50bb5e7c5f25a1ff0bd0575f5805ffee2c5a5b6472575a6b56c8864f6f5fdb30
+  scope: RECOVERY 当前 next_action
+  invalidation_condition: Owner 给出预算与优先级决定
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:e5e34262dfc9c1fb69a7829bfb9835a8d8c3a81c005ee32fca4cd8760ac5d8d2
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:e5e34262dfc9c1fb69a7829bfb9835a8d8c3a81c005ee32fca4cd8760ac5d8d2
+      canonical_sentence: 当前 biggest unknown 已从“更隐性 morphology 是否能改善存活率”收敛为：**Owner 对 exact `.com` 的现实二级市场预算边界是多少，以及它在名称质量与低购置成本之间的优先级。**
+      protected_literals:
+      - .com
+  statement_nl:
+    text: RECOVERY 记录当前最大未知是 exact .com 二级市场预算与质量/成本优先级。
+    text_sha256: 9e33b36813256c681c721e4cc64f575fa69d98fcddfcf981c83d425c34ae5a38
+    proposal_id: reconsolidation-v0.1:NMC-0023
+    bound_literals:
+    - .com
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:51:33+08:00'
+    commit_subject: 'naming: record micro-probe 010 escalation boundary'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:e2869b5c9807fe7c044b2ef059321b2457b367e4:NAMING_RECOVERY.md:L161
+    commit: e2869b5c9807fe7c044b2ef059321b2457b367e4
+    repository: outer
+    source_path: NAMING_RECOVERY.md
+    line_anchor: L161
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0024
+  statement: 黑板 Owner 决策件要求第一梯队 5 个逐项标记，但该行本身不是已完成选择。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 3
+  authority_role: primary_source
+  source_of_truth_class: runtime_external_repo
+  facet: runtime
+  artifact_class: current_state
+  decay_class: volatile
+  decision_relevance: evidence
+  layer: L2
+  blocking: false
+  requires_owner: true
+  owner_blocking: false
+  evidence_state: verified_external_revision
+  freshness_state: current
+  review_due: false
+  review_interval_days: 7
+  conflict_with: []
+  superseded_by: null
+  reconstructability: unavailable_from_outer_clone
+  lineage: blackboard_owner_decision_packet
+  source:
+    source_repo: naming-blackboard
+    source_revision: 5b8074394dbf34c4f25a793fcf2fc02f6a53d8c4
+    path: naming-blackboard/owner-decision.md
+    line_anchor: L49
+    anchor_quote: '- 第一梯队 5 个：每行标「OK / 喜欢 / 不要」。'
+    anchor_occurrence: 1
+    sha256: d5bae823df9dbf146a2ccf89d76a57dac17404a2198755f1293daa120d680680
+  scope: blackboard Owner 决策请求
+  invalidation_condition: Owner 选择被记录到可验证来源
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:aea25a008b6158c54a5878fa1dc4820fbd2273bbc32e71962d057f42678456fd
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:aea25a008b6158c54a5878fa1dc4820fbd2273bbc32e71962d057f42678456fd
+      canonical_sentence: '- 第一梯队 5 个：每行标「OK / 喜欢 / 不要」。'
+      protected_literals:
+      - '5'
+  statement_nl:
+    text: 黑板 Owner 决策件要求第一梯队 5 个逐项标记，但该行本身不是已完成选择。
+    text_sha256: f562d0eee41403df2f99a5170baa62f19b95fd5fd1230ce49ec54f21fb2aaf30
+    proposal_id: reconsolidation-v0.1:NMC-0024
+    bound_literals:
+    - '5'
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: naming-blackboard
+    commit: 75635b911a61821c5795a5326601c2234caecd1d
+    author_name: Yvan Lu
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-16T00:11:54+08:00'
+    commit_subject: 三方审判汇总 + 存活短名单 + Owner 决策件（qoder 判决已落盘）
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:naming-blackboard:75635b911a61821c5795a5326601c2234caecd1d:owner-decision.md:L49
+    commit: 75635b911a61821c5795a5326601c2234caecd1d
+    repository: naming-blackboard
+    source_path: naming-blackboard/owner-decision.md
+    line_anchor: L49
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-0025
+  statement: Generation Capability Recovery Contract 禁止从生成数量请求直接跳到生成。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 2
+  authority_role: accepted_rule
+  source_of_truth_class: repository_method_contract
+  facet: guidance
+  artifact_class: constraint
+  decay_class: durable
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: false
+  owner_blocking: false
+  evidence_state: verified_in_repo
+  freshness_state: current
+  review_due: false
+  review_interval_days: 90
+  conflict_with: []
+  superseded_by: null
+  reconstructability: in_repo
+  lineage: generation_recovery_contract
+  source:
+    source_repo: outer
+    source_revision: 78acb4a9dbe2b49cf169f033b4d0596624c8a868
+    path: 02_Runtime/02_Tools/adaptive_naming/references/generation-capability-recovery-contract.md
+    line_anchor: L13
+    anchor_quote: '> **任何新的 candidate generation 在开始前，必须先完成 Generation Contract。不得从 `generate N names`、`补一批名字`、`扩大候选池` 直接跳到生成。**'
+    anchor_occurrence: 1
+    sha256: f315f471e1c80e6b0e06a2e1e18885e6264323e8ea1d97d2fad12cbf5fa45a13
+  scope: 所有新的候选生成
+  invalidation_condition: 已接受方法合同明确替代
+  evidence_of_attempt: []
+  statement_canonical:
+    derivation_version: exact-anchor-canonical-v0.2
+    anchor_fact_refs:
+    - fact:02e6d7bcc432f406eb5bcd18cffd279fdff682a2b326b35fec49f2068f04aa86
+    operator: EXACT_ANCHOR
+    observed_scope: []
+    exposure_dependency: []
+    proposition_ast:
+      operator: EXACT_ANCHOR
+      fact_record_id: fact:02e6d7bcc432f406eb5bcd18cffd279fdff682a2b326b35fec49f2068f04aa86
+      canonical_sentence: '> **任何新的 candidate generation 在开始前，必须先完成 Generation Contract。不得从 `generate N names`、`补一批名字`、`扩大候选池` 直接跳到生成。**'
+      protected_literals:
+      - generate N names
+      - 补一批名字
+      - 扩大候选池
+  statement_nl:
+    text: Generation Capability Recovery Contract 禁止从生成数量请求直接跳到生成。
+    text_sha256: 16897a827bdc0b8eb2ec59495914dd1ec5d200c6e4314b640995ee059605ffa6
+    proposal_id: reconsolidation-v0.1:NMC-0025
+    bound_literals: []
+    semantic_review_id: null
+    semantic_review_issued_by: null
+    status: pending_independent_t07
+  job:
+    status: commit_record_only
+    kind: git_source_introduction_commit
+    repository: outer
+    commit: e69d1301360a923abf99d2e781deed49be0c8949
+    author_name: 一风
+    author_email: 48049644+ff6962757@users.noreply.github.com
+    author_time: '2026-09-14T01:06:15+08:00'
+    commit_subject: 'naming: add generation capability recovery contract'
+    origin_execution_job_id: null
+    unknown_reason: Git 可证明来源行的引入 commit，但不能证明产生该内容的原始执行 job。
+  event:
+    status: proven
+    event_type: git_line_introduction
+    event_id: git-line-introduction:outer:e69d1301360a923abf99d2e781deed49be0c8949:02_Runtime/02_Tools/adaptive_naming/references/generation-capability-recovery-contract.md:L13
+    commit: e69d1301360a923abf99d2e781deed49be0c8949
+    repository: outer
+    source_path: 02_Runtime/02_Tools/adaptive_naming/references/generation-capability-recovery-contract.md
+    line_anchor: L13
+  elicitation:
+    status: unreconstructable
+    intake_witness: null
+    prompted_by_publication_ids: null
+    displayed_set_hash: null
+    no_display_receipt: null
+    reason: 历史 Git 材料没有 event-intake/presentation registry 或签名 no-display receipt，无法判断该事件是否由既有发布物循环诱发。
+- id: NMC-MUT-ORPHAN
+  statement: 没有来源也没有锚点的凭空断言。
+  claim_type: fact
+  assertion_mode: fact
+  authority_tier: 1
+  authority_role: owner_explicit
+  source_of_truth_class: owner_record
+  decision_relevance: current
+  layer: L0
+  blocking: true
+  requires_owner: true
+  owner_blocking: true
+  evidence_state: verified_in_repo
+  conflict_with: []
+  superseded_by: null
+  reconstructability: unavailable
+  scope: mutation fixture
